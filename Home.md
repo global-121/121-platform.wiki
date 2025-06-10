@@ -6,7 +6,7 @@ This Wiki gives more background information on a range of topics that cannot be 
 - [[Portal Development Guidelines]]
 
 ## Testing
-- [[Which tests to automate as Unit and Integration Tests?]]
+- [[Which tests to automate as Unit and Integration Tests]]
 - [[Unit tests]]
 - [[End-to-end tests]]
 - [[Creating and maintaining E2E tests]]
