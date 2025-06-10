@@ -69,7 +69,7 @@ Items with the 🤖 emoji happen automatically when using `ng generate component
 - Use [Tailwind](https://tailwindcss.com) utility classes instead of (S)CSS-files-per-component
   - Follow the Tailwind recommendations for [reusing styles](https://tailwindcss.com/docs/reusing-styles)
 - Add rules to `styles.scss` whenever it impacts PrimeNG-components that are (potentially) used in several places
-  - You can see some examples already in [`styles.scss`](https://github.com/global-121/121-platform/blob/main/interfaces/Portalicious/src/styles.scss#L75)
+  - You can see some examples in [`styles.scss`](https://github.com/global-121/121-platform/blob/main/interfaces/Portalicious/src/styles.scss#L75)
   - With very few exceptions, everything else should be taken care of with Tailwind-classes directly in the relevant components
 - Keep (any) custom CSS (even with Tailwind) to a minimum
 - Make sure to use "`*-start`/`*-end`" instead of "`*-left`/`*-right`" in positioning/margin properties/classes

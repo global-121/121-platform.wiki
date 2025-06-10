@@ -5,16 +5,16 @@ For the CBE FSP integration to work for any program, some settings need to be co
 
 ### Certificate path
 
-```
-COMMERCIAL_BANK_ETHIOPIA_CERTIFICATE_PATH
+```dotenv
+COMMERCIAL_BANK_ETHIOPIA_CERTIFICATE_PATH=/var/ssl/certs/...
 ```
 
 The value is the location of the TLS certificate needed for the connection to work. CBE provides this certificate.
 
-### Url
+### URL
 
-```
-COMMERCIAL_BANK_ETHIOPIA_URL
+```dotenv
+COMMERCIAL_BANK_ETHIOPIA_URL=https://...
 ```
 
 The value is the base URL of CBE's API. The 121 Development Team knows the correct value.
@@ -26,28 +26,32 @@ The client will have received authentication credentials (a username and passwor
 
 ### Configure username/password
 
-To configure the username and password for a specific program use the API call:  
-`POST /api/programs/{programId}/financial-service-provider-configurations` with the payload:
-
-```
-{
-  "name": "username",
-  "value": "[username]"
-}
+Use this API call:
+```html
+POST /api/programs/<programId>/financial-service-provider-configurations/<financial-service-provider-configuration-name>/properties
 ```
 
-Replace `[username]` with the username that the client provided.
+To configure the `username`, use the API call with this payload: (_Replace `MY-CLIENT-USERNAME` with the username that the client provided._)
 
-To configure the password use the same API call with:
-
+```json
+[
+  {
+    "name": "username",
+    "value": "MY-CLIENT-USERNAME"
+  }
+]
 ```
-{
-  "name": "password",
-  "value": "[password]"
-}
-```
 
-Replace `[password]` with the password that the client provided.
+To configure the `password` use the API call with: (_Replace `MY-CLIENT-PASSWORD` with the password that the client provided._)
+
+```json
+[
+  {
+    "name": "password",
+    "value": "MY-CLIENT-PASSWORD"
+  }
+]
+```
 
 
 If there is no configured username and password for the program then the payment is going to fail for PAs and it will display an error message about this on the screen.

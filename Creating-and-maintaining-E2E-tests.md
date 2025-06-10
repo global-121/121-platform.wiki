@@ -71,9 +71,9 @@ When adding test cases, ensure the following:
 
 ### Tag Examples
 - General Tags: `to be automated`, `automated`, `api`, `k6`, `manual`.  
-- Project Tags: `Portalicious`, `safaricom`, `intersolve`, etc.  
+- Project Tags: `Portal`, `safaricom`, `intersolve`, etc.  
 
-If an E2E test is going to be automated and relates to Portalicious, use tags like `to be automated` and `Portalicious`. Once automated, update the tag to `automated`.
+If an E2E test is going to be automated and relates to Portal, use tags like `to be automated` and `Portal`. Once automated, update the tag to `automated`.
 
 <img width="629" alt="Screenshot 2024-11-28 at 6 07 28 PM" src="https://github.com/user-attachments/assets/682d93d3-c691-4d9a-be8a-eddef2e72a6b">
 

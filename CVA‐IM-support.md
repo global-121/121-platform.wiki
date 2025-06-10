@@ -118,6 +118,13 @@ Tips:
 ## Instances
 - Is an instance set up per client?
   - At the moment, there is an instance set up per client, but in the future the idea is to have all clients on one general instance
+- What features on an instance require 'manual' configuration by the dev-team?  
+  To enable these, let the development-team know!
+  - Setting the available(or _default_) languages (or adding new ones)
+  - Showing PowerBI-dashboard(s) in the Portal
+  - Using the Portal inside Redline
+  - Using SSO for user-accounts
+  - Using Matomo to measure usage of the Portal
 
 ## Set up of program
 - How do I create a new program?
@@ -176,7 +183,18 @@ Tips:
 - Program Questions
   - answerType must be one of the following values: numeric, dropdown, tel, text, date
   - questionType must be one of the following values: standard, custom
+- How can I ensure the correct currency settings in the program?
+  -Use the ISO 4217 standard for currency codes. You can find the list of correct codes here:
+  -[🔗 ISO 4217 Currency Codes](https://en.wikipedia.org/wiki/ISO_4217)
 
+- How can I verify if the currency configuration is correct?
+  -You can verify currency configurations using this API:
+  -[🔗 Exchange Rates API](https://benin.121.global/docs/#/exchange-rates/ExchangeRatesController_retrieveAndStoreAllExchangeRates)
+
+
+
+A 20x status code indicates success.
+A 500 error means the currency is unsupported.
 ## Configuration of program
 - _Explanation of difference between FSP and program questions (and custom attributes? But will be removed?)_
 - How do I add a field after set up of the program?
@@ -279,8 +297,8 @@ Tips:
 | Topic         | Type     | Explanation | Should be Twilio approved | Example |
 | ------------- | -------- | ----------- | ------- | ------- |
 | Generic messages | whatsappGenericMessage | Generic message approved by Twilio, so that we can send any other not approved message to the PA afterwards | yes | There is a message waiting for you. Please reply "yes" to this message to receive it. Kind regards, Red Cross |
-| | whatsappReply | Message send when a phone number that's registered in 121 doesn't have anything waiting (so no messages or vouchers) and sends us a message | yes | This is an automated message. Be aware, you cannot reply to this message. Questions? Please call XXX. Kind regards, Red Cross |
-| | whatsapp-default-reply | Message send when an unknown phone number sends us a message (only necessary to set up this message for language "en", as there's no possibility to check in which language this should be send) | yes | This is an automated message. Questions? Please contact XXX. Kind regards, Red Cross |
+| | whatsappReply | Message send when a phone number that's registered in 121 doesn't have anything waiting (so no messages or vouchers) and sends us a message | no | This is an automated message. Be aware, you cannot reply to this message. Questions? Please call XXX. Kind regards, Red Cross |
+| | whatsapp-default-reply | Message send when an unknown phone number sends us a message (only necessary to set up this message for language "en", as there's no possibility to check in which language this should be send) | no | This is an automated message. Questions? Please contact XXX. Kind regards, Red Cross |
 | Status change | included | Message (optionally) send during action of inclusion of PA | no | Dear {{fullName}}, we would like to inform you that you have been included in the CVA program of the Red Cross. Within a week, you will receive more information. You will receive {{maxPayments}} payments.\n\nQuestions? Please contact XXX.\nKind regards, Red Cross |
 |               | paused   | Message (optionally) send during action of pausing of PA | no | Dear {{fullName}}, we have paused your weekly payments. Please contact XXX for more information.\nKind regards, Red Cross |
 | Visa messages | visaDebitCardCreated | Message send after PAs first payment with Visa, thus the Visa card will be created | no | Hello, we have sent your Visa card by post. You will receive it within 2 weeks. Once you receive the Visa card:\n- Activate your card\n- After activating your card there will be `€[[1]]` on your Visa card.\n- Every week we will put money on your card. Be aware, only if your card is activated.\n\nQuestions? Please contact XXX\n\nKind regards, Red Cross |
@@ -319,6 +337,8 @@ Tips:
   - `label`: The label of the message template, which shows in the list of "templated messages" options when sending a message manually. 
     - NB: If this label should be multiple languages (because the portal can be used in different languages), ALL message templates in the json with that type should have ALL languages in the label, regardless of the actual language of that message.
     - Eg: ![image](https://github.com/global-121/121-platform/assets/26870656/1cc2eef5-3b19-490a-8b5d-05cbd2316ffe)
+  - `contentSid`: Only for WhatsApp messages that start the conversation (whatsappGenericMessage and whatsappPayment). These messages should be added to the [Content Template Builder](https://console.twilio.com/us1/develop/sms/content-template-builder) and approved by Twilio. The sid of the message, generated by Twilio, needs to be added to the message in 121 as `contentSid`.
+    - NB: For these messages, we can still upload the message body for reference, but that doesn't have any functionality. Also, we cannot include placeholders in these messages.
   - `isWhatsappTemplate`: If this is set to `true`, the message will be send immediately, without first sending the whatsappGenericMessage. Thus, this can only be done with messages that are actually approved by Twilio. _NB: This is not working yet!_
     - NB: Make sure that all messages with a type for which `isWhatsappTemplate` should be `true` (see table above) are actually approved by Twilio! Take this into account when updating message templates.
   - `isSendMessageTemplate`: If this is set to `true`, the message will show as an option in the list of "templated messages" when sending a message manually. See the picture above. It is possible to set this to true for messages with a type that is linked to a certain action in 121.

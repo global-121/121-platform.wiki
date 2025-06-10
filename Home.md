@@ -3,9 +3,10 @@ This Wiki gives more background information on a range of topics that cannot be 
 ## Software Architecture
 - [[Software Architecture]]
 - [[Integrations with external systems]]
-- [[Portalicious Guidelines]]
+- [[Portal Development Guidelines]]
 
 ## Testing
+- [[Which tests to automate as Unit and Integration Tests?]]
 - [[Unit tests]]
 - [[End-to-end tests]]
 - [[Creating and maintaining E2E tests]]
@@ -37,6 +38,7 @@ This Wiki gives more background information on a range of topics that cannot be 
   - [[FSP Intersolve Visa]]
   - [[Commercial Bank of Ethiopia]]
   - [[Excel Payment Instructions FSP]]
+  - [[Nedbank]]
 
 ## Maintaining this documentation
 - [[How to update diagrams in this wiki]]

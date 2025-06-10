@@ -1,35 +1,29 @@
 ## Process for getting English text translated to other languages
-Date: 21 November 2023
+Date: 7 April 2025
 
-### 121 Portal copy
-1. For now translations are being done by developers directly in the code, by using Google Translate, Copilot or something similar.
-2. This can be re-evaluated in the future when exactly correct translations are important for a specific 121 implementation.
+### 121 Portal(icious) copy
 
-## When to execute this process
+- Translations are managed through the [Lokalise TMS-service](https://app.lokalise.com/project/2752907966967f6224c849.79140940/).
+- The "latest translations" are downloaded at every build of every release/deployment for every instance.
+- Which languages are enabled and/or set-as-default is managed per-instance (via the variables in its GitHub-environment)
 
-### Triggers 
-When do we start a new round of translation:
-- A new program is added (process needs to be created)
-- A new language is added (process needs to be created)
-- We or users notice that a text translation is missing in production during active program
-- We or users notice that a text translation is (or could be) wrong in production during active program
+### Workflow(s)
 
-For the following triggers, we don't start a new round at every item, but "every now and then". What this means exactly, will follow in practice. But parameters are (A) substantial batch: >~ 50 items; (B) frequency: max once per month; (C) upcoming release/program: when there is a specific deadline (A) and (B) will be irrelevant. 
-- A new 'translation key' is created (new UI element that needs translation)
-- an existing translation key is changed
-- Someone notices that a text translation is missing in the translation process
-- Someone notices that a text translation is wrong (or could be wrong) in the translation process
+A (formal) process needs to be established between the 121 development-team, the Cash IM-team and the PO/account-managers.  
+To take into account, the following scenario's:
 
-Special notice for the following case: an existing translation key is changed
-- For written English, Transifex will solve this automatically. As the translation will disappear when the English value has changed even though the key is the same.
-- So if developers change English content, this should be documented. For now this happens in: <https://github.com/global-121/121-platform/blame/main/interfaces/PA-App/src/assets/i18n/en.json>.
+- A new program is set up (that requires a _new_ language)
+- Support for a new language is necessary
+- We or users notice that a text translation is missing/incorrect in production
+- An existing feature is changed in the platform that contained existing translations
+- An existing feature (that contained translations) is removed in development
 
-Nothing for this process needs to happen for:
+No special process is required for:
+
 - An existing translation key is removed
 - A language is removed
 - A program is removed/finished
 
 ### Additional one-time steps
-- Invite translators/reviewers to Transifex-team
-- Do short introduction / training session for translators (do during next actual translation round)
-- Do short introduction / training session for reviewers (do during next actual translation round)
+- Invite translators/reviewers to Lokalise-team
+- Do short introduction / training session for translators/reviewers

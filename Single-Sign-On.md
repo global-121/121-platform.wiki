@@ -5,7 +5,7 @@ This page contains information about letting users log in via Single Sign-On (SS
 ### Required: **Allow Pop-ups** (when used inside Twilio Flex)
 If a user is accessing the 121 platform via an `iframe` and pop-ups are _blocked_, the login-button will be disabled and an error-message will be displayed: "_Please allow pop-up windows to login._"
 
-See the [Twilio Flex Integration Wiki page](https://github.com/global-121/121-platform/wiki/Integrating-with-Twilio-Flex) for more details.
+See the [Twilio Flex Integration Wiki page](Integrating-with-Twilio-Flex) for more details.
 
 **Resolution:** Once the user allows pop-ups and refreshes the page, they will be able to log in successfully.
 
@@ -14,7 +14,7 @@ See the [Twilio Flex Integration Wiki page](https://github.com/global-121/121-pl
 
 At the moment, SSO has been implemented for use with Multi-Tenant Microsoft Entra ID.
 
-To use SSO, you need to have a Client-ID from the Microsoft Entra ID App-Registration that was created for a specific 121 Platform instance.
+To use SSO, you need to have a Client-ID from the Microsoft Entra ID [App-Registration](https://github.com/global-121/121-platform/wiki/Entra-App-registration) that was created for a specific 121 Platform instance.
 
 ### Important: Admin User Setup
 
@@ -44,8 +44,6 @@ SSO is configured per instance using the ENV-variables of both the 121 Portal an
 - `AZURE_ENTRA_CLIENT_ID`: `<the specific Client-ID>`
 - `AZURE_ENTRA_TENANT_ID`: `<the specific Tenant-ID>`
 - `AZURE_ENTRA_URL`: `<authority Azure AD URL>`
-
-For the (old) Portal only, some additional configuration is necessary to set the correct `Content-Security-Policy' values, see: [interfaces/READMEmd#content-security-policy-csp](https://github.com/global-121/121-platform/blob/main/interfaces/README.md#content-security-policy-csp). (Portalicious has this built-into its build-script(s))
 
 ---
 

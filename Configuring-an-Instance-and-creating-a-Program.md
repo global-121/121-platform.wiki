@@ -98,7 +98,10 @@ A Program Registration Attribute can have the following parameters:
 - Program ID: the ID of the program this attribute belongs to.
 - Export: a collection of export types for which this answer will be exported. This only works if the answer is Persistent.
 - Pattern: a regex pattern that the answer must match.
-- Duplicate Check: a boolean indicating if the filled in data is included in the check for duplicates.
+- Duplicate Check: a boolean flag that determines whether the given field should be used for duplicate detection. 
+  - Duplicates will appear in the *Duplicate Status* column on the registrations table, and as a *banner* on the registration details page.
+  - The duplicate detection uses *case sensitive exact string matching*. For this reason, good candidates for duplicate checking include *phone numbers* and *bank account numbers*, whilst *full names* (due to case sensitivity and spelling variations) are less suitable.
+  - This should not be used on attributes that are likely to give false positive, such as *house number* or *number of children*.  
 - Show In People Affected Table: a boolean indicating if the attribute should be displayed in the People Affected table.
 - Editable In Portal: a boolean indicating if the attribute should be editable in the edit pop-up/page.
 
@@ -111,7 +114,7 @@ You can specify notification message templates that the 121-Platform automatical
 1. You can include one or more Financial Service Providers Configurations to a program
 2. Per Financial Service Provider Configuration:
    1. Label: as displayed in 121-portal.
-   2. Financial service provider name. You can retrieve the available Finacial Servive Provider Names via \<environment>/api/financial-service-providers
+   2. Financial service provider name. You can retrieve the available Finacial Servive Provider Names via \<environment>/api/financial-service-providers. This endpoint also contains the required program registration attributes (like phoneNumber) and configuration properties (like password) for each Financial Service Provider
    3. Financial Service Provider Configuration properties. There are also program-specific settings for the same FSP that is used in multiple programs. For example different login credentials need to be specified per program. This can be done within the 'financialServiceProviders.configuration' attribute of the program configuration file.
 3. Financial Service Providers that you can add to a Financial Service Provider Configuration have the following attributes:
    1. Integration type: 'api' or 'csv' (where the last one means that payment-instructions are exportable from the 121-portal and have to be uploaded into the FSP's portal separately. Afterwards - if configured - reconciliation data from the FSP can be imported back into the 121-portal for overview on the status of transactions.)

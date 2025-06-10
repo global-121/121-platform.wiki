@@ -35,7 +35,7 @@ node generator.js \
 You can execute or add new automated performance/load tests using k6 tool. Documentation and repository you can find here: https://github.com/global-121/121-platform/tree/main/k6
 
 ## Performing the tests
-You should use a **_production_** build to test the performance.
+You should use a **_production_** build to test the performance. The backend does not have a (separate) build optimized for production, it just has one, so you can just run it as normal when running performance tests against it.
 When testing, throttle the internet connection to 'Fast 3G'. This way we can simulate a slow(er) connection.
 
 **IMPORTANT**: Watch out with testing bulk messages, we don't want to spend our Twilio funds.

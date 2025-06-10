@@ -89,7 +89,7 @@ This guide covers the configuration options for an Instance and the options avai
 2. **Title:** The title of the Program, as displayed in the Portal.
 3. **NGO:** The name of the NGO running the Program, shown in the Dashboard without affecting functionality.
 4. **Start/End Date:** The start and end dates of the program, displayed in the Dashboard without affecting functionality.
-5. **Currency:** The currency in which PAs are paid, displayed in the Dashboard without affecting functionality.
+5. **Currency:** The currency in which PAs are paid, displayed in the Dashboard without affecting functionality (Use ISO 4217, as per [this list](https://en.wikipedia.org/wiki/ISO_4217#List_of_ISO_4217_currency_codes))
 6. **Fullname Naming Convention:** Defines how names should be displayed in exports.
 7. **About Program:** A detailed description of the program.
 8. **Number of Targeted PAs:** Shown per program in the program overview page of the portal.

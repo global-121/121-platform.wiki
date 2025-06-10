@@ -46,9 +46,9 @@ This page contains the guidelines we have for 121 Service and 121 Portal develop
     5. If there are many interfaces, consider dividing them logically into sub-folders.
     6. See [function signature example here](https://github.com/global-121/121-platform/blob/5c85df8ccb845e1b76e7bc6b04e57afbda53d952/services/121-service/src/payments/fsp-integration/intersolve-visa/intersolve-visa.service.ts#L68). Note: do not add an "input." definition for the object.
     7. All attributes of an interface are defined as "readonly" => see AI for pros and cons.
-5. Use interfaces for complex return types of public functions in exported services (=shared between modules).
-    1. Use "ReturnType" suffix.
-    2. Name the file according to the name of the interface: contact-information-return-type.interface.ts
+5. Use interfaces for complex return interfaces of public functions in exported services (=shared between modules).
+    1. Use "Result" suffix.
+    2. Name the file according to the name of the interface: contact-information-result.interface.ts
     3. Use /interfaces folder.
     4. If there are many interfaces, consider dividing them logically into sub-folders.
     5. All attributes of an interface are defined as "readonly" => see AI for pros and cons.
@@ -94,10 +94,18 @@ This page contains the guidelines we have for 121 Service and 121 Portal develop
 1. Use interfaces.
 2. Name the interfaces like we name DTOs for our 121 Service API. Including the Dto suffix.
 3. Add a "suffix" to identify the external API, for example: TransferRequestSafaricomApiDto. Also for partials.
+4. Put all DTOs for one 3rd party API into its own sub folder under the /dtos folder. For example: /dtos/safaricom-api/
 4. Do not share (partial) DTOs for communication with a 3rd party API and for the 121 Service API, for clear separation of concerns. 
 
+### G. Use URL and Header objects for constructing and manipulating URLs and Headers
 
-### G. API Design
+1. Does not apply when framework-specific tooling exists, like [Angular HTTPClient](https://angular.dev/guide/http).
+2. When constructing URLs, URL parameters or Headers for use with [fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) use the available interfaces/objects for them: [URL](https://developer.mozilla.org/en-US/docs/Web/API/URL) and [Headers ](https://developer.mozilla.org/en-US/docs/Web/API/Headers).
+3. When calling fetch: pass the URL object instance.
+4. When calling fetch: set the Headers object instance as the value for the `headers` property of the option object.
+
+
+### H. API Design
 
 1. Organize API around entities and not use cases
 2. Apply proper HTTP methods:
@@ -116,7 +124,7 @@ This page contains the guidelines we have for 121 Service and 121 Portal develop
 6. Use same endpoint with query-parameter for response format options (e.g. export vs json for PA-table)
 
 
-### H. Naming
+### I. Naming
 
 1. Name things with their full name, do not use abbreviations. Let your IDE auto-complete names, so no RSI because of long names.
 2. Class names are plural for Modules, Controllers and Services. For example: ProgramsModule, ProgramsService, ProgramsController. Reflected in the file names as well. For example: programs.module.ts, programs.service.ts, programs.controller.ts.
@@ -125,7 +133,7 @@ This page contains the guidelines we have for 121 Service and 121 Portal develop
 5. Do not include Enum suffix for Enums, so e.g. DefaultUserRole, not DefaultUserRoleEnum.
 
 
-### I. Data Model and Entities
+### J. Data Model and Entities
 
 1. Use 3NF: 3rd Normal Form. Reference: https://en.wikipedia.org/wiki/Third_normal_form
 2. An Entity is defined in and "belongs to" a NestJS Module.
