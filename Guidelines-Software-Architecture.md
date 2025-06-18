@@ -93,9 +93,9 @@ This page contains the guidelines we have for 121 Service and 121 Portal develop
 ### F. Request and Response Bodies when using 3rd party APIs (e.g. Intersolve API)
 1. Use interfaces.
 2. Name the interfaces like we name DTOs for our 121 Service API. Including the Dto suffix.
-3. Add a "suffix" to identify the external API, for example: TransferRequestSafaricomApiDto. Also for partials.
-4. Put all DTOs for one 3rd party API into its own sub folder under the /dtos folder. For example: /dtos/safaricom-api/
-4. Do not share (partial) DTOs for communication with a 3rd party API and for the 121 Service API, for clear separation of concerns. 
+3. Use the following naming convention for external API DTOs using this format: `{Fsp-name}Api{Operation}{Request|Response}{Body|Headers}` and filename `{fsp-name}-api-{operation}-{request|response}-{body|headers}.dto.ts`. Some examples: `AirtelApiDisbursementRequestHeaders` and `airtel-api-disbursement-request-headers.dto.ts`, or`AirtelApiAuthenticationResponseBody` and `airtel-api-authentication-response-body.dto.ts`. Use the same format for DTO partials.
+4. Put all DTOs for one 3rd party API into its own sub folder under the /dtos folder. For example: `/dtos/safaricom-api/`
+5. Do not share (partial) DTOs for communication with a 3rd party API and for the 121 Service API, for clear separation of concerns.
 
 ### G. Use URL and Header objects for constructing and manipulating URLs and Headers
 
@@ -103,7 +103,6 @@ This page contains the guidelines we have for 121 Service and 121 Portal develop
 2. When constructing URLs, URL parameters or Headers for use with [fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) use the available interfaces/objects for them: [URL](https://developer.mozilla.org/en-US/docs/Web/API/URL) and [Headers ](https://developer.mozilla.org/en-US/docs/Web/API/Headers).
 3. When calling fetch: pass the URL object instance.
 4. When calling fetch: set the Headers object instance as the value for the `headers` property of the option object.
-
 
 ### H. API Design
 
