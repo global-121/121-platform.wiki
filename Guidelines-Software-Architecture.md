@@ -25,7 +25,7 @@ This page contains the guidelines we have for 121 Service and 121 Portal develop
 3. A NestJS Module only uses Repositories that belong to their own and Modules lower in the NestJS Module Hierarchy.
 4. Functions do not accept or return Entities.
 5. Enums: each enum in own file. 1 file = 1 enum.
-6. Add suffix "orThrow" to each method where you deliberately throw an error.
+6. Consider adding suffix `OrThrow` to each method where you deliberately throw an error. See [Function Signatures](#c-function-signatures) below too.
 7. Put static function that are used in multiple places in the code in separate 'utils' module. Reference: https://stackoverflow.com/a/40547841
 8. When a service is needed from another module:
     1. Import the full module under 'modules', not just the service under 'providers'
