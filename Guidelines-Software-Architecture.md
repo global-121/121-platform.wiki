@@ -35,7 +35,7 @@ This page contains the guidelines we have for 121 Service and 121 Portal develop
 
 ### C. Function signatures
 
-1. Add "OrThrow" as suffix the function name, when a function can throw an 'expected' error. For example, when a Get function should always return an Entity, and it throws an error in case nothing was found in the database, then name the function like getSomethingOrThrow().
+1. Consider adding `OrThrow` as the suffix of a function name when a function can throw an 'expected' error. For example, when a Get function should always return an Entity, and it throws an error in case nothing was found in the database, then name the function like `getSomethingOrThrow()`. You don't always need to do this. Don't use other suffixes like `OrFail`.
 2. Functions that only return data from the 121 Platform itself, start with "get", not with "find". For example, a function in a Custom Repository that gets data from the database, is named like getXByY(). For example, if a function gets data from an external system, it can be named like retrieveZ().
 3. TBD if/how we consistently name functions that save, store, and create things, like Entities. Some research is needed if we want to make a conceptual difference between creating Entities vs. "other things", if that results in different naming conventions for Services, Custom Repositories etc., and if/how we want to align with TypeORM naming conventions.
 4. Use interfaces for complex input of public functions in exported services (=shared between modules).
