@@ -8,7 +8,7 @@ This manual generic FSP can be used when no API-FSP integration is available for
 
 - You can configure which columns are included in the export in 2 ways:
 
-  - when adding Excel as an FSP configuration by specifying `columnsToExport` as one of the properties (`api/programs/{programId}/financial-service-provider-configurations`)
+  - when adding Excel as an FSP configuration by specifying `columnsToExport` as one of the properties (`api/programs/{programId}/fsp-configurations`)
 
   ```
      {
@@ -24,7 +24,7 @@ This manual generic FSP can be used when no API-FSP integration is available for
      }
   ```
 
-  - later by creating or updating a program-fsp-configuration using `/api/programs/{programId}/financial-service-provider-configurations/{name}/properties`.
+  - later by creating or updating a program-fsp-configuration using `/api/programs/{programId}/fsp-configurations/{name}/properties`.
 
   ```
   [

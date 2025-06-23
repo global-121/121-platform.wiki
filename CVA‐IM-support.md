@@ -62,12 +62,12 @@ This part will highlight some API endpoints that have been used as CVA-IM suppor
 Tips:
 - To get the id of the program, go to the program in the portal and check the url, eg: `https://portal.demo.121.global/program/[id]/payment` 
 
-#### financial-service-providers
-- `GET /api/financial-service-providers` - Get all Financial Service Providers
+#### fsps
+- `GET /api/fsps` - Get all FSPs
 
-#### financial-service-providers/intersolve-voucher
-- `GET /api/programs/{programId}/financial-service-providers/intersolve-voucher/instructions` - Get Intersolve voucher instructions image - used by Twilio to include in Whatsapp message
-- `POST /api/programs/{programId}/financial-service-providers/intersolve-voucher/instructions` - Post Intersolve voucher instructions image
+#### fsps/intersolve-voucher
+- `GET /api/programs/{programId}/fsps/intersolve-voucher/instructions` - Get Intersolve voucher instructions image - used by Twilio to include in Whatsapp message
+- `POST /api/programs/{programId}/fsps/intersolve-voucher/instructions` - Post Intersolve voucher instructions image
 
 #### instance
 - `POST /api/scripts/reset` - Reset instance database
@@ -132,7 +132,7 @@ Tips:
     - Make sure all fields that are going to be part of the program have a `label` (thus calculated fields as well! - incl. scope)
     - Make sure all mandatory questions are in the form, either calculated based on questions or 'static' / default for all registrations. The mandatory fields are: `fspName`, `maxPayments` and `preferredLanguage`. Also make sure the answers to these questions coincide with the options of these fields in 121.
       - The options for `preferredLanguage` are the ISO 2-letter language codes
-      - The options for `fspName` can be obtained by using `GET /api/financial-service-providers`
+      - The options for `fspName` can be obtained by using `GET /api/fsps`
     - Add "Program configuration" questions, like the attributes in the Overview page, and other meta data
       - Review the following template to see which program configurations are necessary: [Template XLS Form](https://rodekruis.sharepoint.com/sites/FCBAVK-510/Gedeelde%20%20documenten/Cash%20IM/Template%20Create%20Program.xlsx?d=w23114ce186614da59c828753bbf94f7a&csf=1&web=1&e=I1e4my) (Last 21 rows in template)
       - There are fields that can contain comma separated values, namely: `fullnameNamingConvention`, `language`, `financialServiceProviders` - _This is not working correctly yet, to review!_
@@ -145,7 +145,7 @@ Tips:
       - NB: One field can only contain one of the two tags. If a field is a FSP question AND it should be a field used for deduplication, this can be done currently by updating the FSP question via the API endpoints, which means it's done on an instance level.
     - FSP questions should have the exact same internal name as in 121, OR the Kobo Connect headers should be changed later to the correct internal name used in 121
       - Each FSP has a standard set of questions (eg. for Visa we need street, postal code, etc. - for AH voucher we need phone number)
-      - The FSP questions (and its internal names) related to a certain FSP can be obtained by using `GET /api/financial-service-providers`
+      - The FSP questions (and its internal names) related to a certain FSP can be obtained by using `GET /api/fsps`
     - Phone number should be called `phoneNumber`
       - Advise is to make phoneNumber a text field in Kobo, so that it can start with a 0
     - Phone number should be including country code
@@ -308,7 +308,7 @@ A 500 error means the currency is unsupported.
 | | unblockVisaCard | Message send after a Visa card has been unblocked | no | Hello, your Visa card has been unblocked. You can use the card again. Questions? Contact XXX. Kind regards, the Red Cross |
 | Albert Heijn messages | whatsappPayment | Message that the AH voucher is ready to be send, PA should respond with 'yes' to receive it | yes | Hello, we are ready to send you your Albert Heijn Voucher on Whatsapp. Answer 'yes' to this message to receive your voucher.\nKind regards, Red Cross |
 | | whatsappVoucher | Message with the actual AH voucher | no | Hello, with this message you receive:\n- Your Albert Heijn Voucher (the image with the barcode)\n- Click XXX to see how to use your AH voucher\n\nThe grocery voucher is worth `€[[amount]]`. You can use the grocery voucher in all Albert Heijn supermarkets in the Netherlands and in Belgium. You can use the grocery voucher multiple times, as long as there is money left on it.\n\nQuestions? Please contact XXX\n\nKind regards, Red Cross | 
-| | paymentInstructions | Message send together with the message "whatsappVoucher", which only includes a PNG picture (Intersolve voucher instructions image), used to send payment instructions to the PA | no | ![image](https://github.com/user-attachments/assets/87701c40-99d8-4a54-90d5-525cb06c4b59) _Important! This is not a message template that can be updated through the notifications API endpoint, but should be updated through the following one:_ `/api/programs/{programId}/financial-service-providers/intersolve-voucher/instructions`_, where you can update the payment instructions picture that is sent to the PA_ |
+| | paymentInstructions | Message send together with the message "whatsappVoucher", which only includes a PNG picture (Intersolve voucher instructions image), used to send payment instructions to the PA | no | ![image](https://github.com/user-attachments/assets/87701c40-99d8-4a54-90d5-525cb06c4b59) _Important! This is not a message template that can be updated through the notifications API endpoint, but should be updated through the following one:_ `/api/programs/{programId}/fsps/intersolve-voucher/instructions`_, where you can update the payment instructions picture that is sent to the PA_ |
 | | paymentReminder | Message used only for AH Vouchers, a daily reminder for PAs who did not collect their vouchers yet. The reminder is sent for 3 days and then stops (as not to spam) | no | _No example yet_ |
 
   - Example of how message sending works when updating a status:

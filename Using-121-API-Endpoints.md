@@ -34,17 +34,17 @@
 > **Important:** To get the ID of the program, go to the program in the portal and check the URL, e.g., `https://portal.demo.121.global/program/[id]/payment`.
 
 <details>
-  <summary><strong>financial-service-providers</strong></summary>
+  <summary><strong>fsps</strong></summary>
   
-  - `GET /api/financial-service-providers` - Retrieve all Financial Service Providers.
+  - `GET /api/fsps` - Retrieve all FSPs.
 
 </details>
 
 <details>
-  <summary><strong>financial-service-providers/intersolve-voucher</strong></summary>
+  <summary><strong>fsps/intersolve-voucher</strong></summary>
   
-  - `GET /api/programs/{programId}/financial-service-providers/intersolve-voucher/instructions` - Get Intersolve voucher instructions image for use in WhatsApp messages via Twilio.
-  - `POST /api/programs/{programId}/financial-service-providers/intersolve-voucher/instructions` - Upload Intersolve voucher instructions image.
+  - `GET /api/programs/{programId}/fsps/intersolve-voucher/instructions` - Get Intersolve voucher instructions image for use in WhatsApp messages via Twilio.
+  - `POST /api/programs/{programId}/fsps/intersolve-voucher/instructions` - Upload Intersolve voucher instructions image.
 
 </details>
 

@@ -28,7 +28,7 @@ The client will have received authentication credentials (a username and passwor
 
 Use this API call:
 ```html
-POST /api/programs/<programId>/financial-service-provider-configurations/<financial-service-provider-configuration-name>/properties
+POST /api/programs/<programId>/fsp-configurations/<fsp-configuration-name>/properties
 ```
 
 To configure the `username`, use the API call with this payload: (_Replace `MY-CLIENT-USERNAME` with the username that the client provided._)

@@ -64,11 +64,11 @@ The 121 product can benefit from support from the CVA-IM team in several key are
 
 ### Highlight of Frequently Used 121 API Endpoints
 
-#### Financial Service Providers
+#### FSPs
 
-- `GET/api/financial-service-providers` Retrieve all Financial Service Providers.
-- `GET/api/programs/{programId}/financial-service-providers/intersolve-voucher/instructions` Get Intersolve voucher instructions image for use in WhatsApp messages via Twilio.
-- `POST /api/programs/{programId}/financial-service-providers/intersolve-voucher/instructions` Upload Intersolve voucher instructions image.
+- `GET/api/fsps` Retrieve all FSPs.
+- `GET/api/programs/{programId}/fsps/intersolve-voucher/instructions` Get Intersolve voucher instructions image for use in WhatsApp messages via Twilio.
+- `POST /api/programs/{programId}/fsps/intersolve-voucher/instructions` Upload Intersolve voucher instructions image.
 
 #### Instance Management
 

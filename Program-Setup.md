@@ -37,7 +37,7 @@ Yes, currently, each client has a dedicated instance. However, the plan is to mi
    - Each FSP has a standard set of questions. For example:
      - Visa: street, postal code, etc.
      - AH voucher: phone number
-   - Obtain related FSP questions and internal names using `GET /api/financial-service-providers`.
+   - Obtain related FSP questions and internal names using `GET /api/fsps`.
 
 4. **Phone Number Formatting:**
    - The field name should be `phoneNumber`.
@@ -56,7 +56,7 @@ Yes, currently, each client has a dedicated instance. However, the plan is to mi
      - **Kobo Asset ID:** Find this in the URL of the Kobo form in the 'back-end' (kobo.ifrc.org/#/forms/**[assetID]**/summary).
 
 7. **Create a Kobo User for the Instance (if not already done):**
-   - Use `POST /api/financial-service-providers`.
+   - Use `POST /api/fsps`.
    - Add this Kobo user to the program team with a role restricted to creating registrations.
      - Navigate to the program via the Home page, click `Team` in the program menu.
      - Example:  

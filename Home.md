@@ -34,7 +34,7 @@ This Wiki gives more background information on a range of topics that cannot be 
 - [[Not maintained functionality]]
 - Messaging
   - [[Mapping of Message Statuses]]
-- Integration with Financial Service Providers:
+- Integration with Financial Service Providers (FSPs):
   - [[FSP Intersolve Visa]]
   - [[Commercial Bank of Ethiopia]]
   - [[Excel Payment Instructions FSP]]

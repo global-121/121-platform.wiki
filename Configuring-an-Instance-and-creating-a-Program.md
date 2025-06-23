@@ -18,8 +18,8 @@ Currently only supports the configuration of the following properties:
 ### Main configurations
 
 1. Program includes validation: can have value true or false, configuring if the Validation functionality is enabled for this Program. If enabled, then the tab in the Portal "Registration" becomes "Registration and Validation", and People Affected can get the status Validated.
-2. Program Regisration Attributes: a collection of attributes that are related to a Person Affected. These attributes are often gathered during the registration of People Affected, this usually happens via a kobo form. They can later added/edited in the Portal if Aidworkers need to keep track of it an example of such an attribute is 'has the PA completed a milestone'. A (sub)set of these attributes are used in our integrations with Financial Service Providers (like a phonenumber to send people mobile money). See separate section below for the types and parameters that a program registration attribute can have.
-3. Financial Service Providers configurations: a collection of the Financial Service Providers configurations that are available for this Program, including any configuration parameters the FSP needs. See separate section below for more details.
+2. Program Regisration Attributes: a collection of attributes that are related to a Person Affected. These attributes are often gathered during the registration of People Affected, this usually happens via a kobo form. They can later added/edited in the Portal if Aidworkers need to keep track of it an example of such an attribute is 'has the PA completed a milestone'. A (sub)set of these attributes are used in our integrations with FSPs (like a phonenumber to send people mobile money). See separate section below for the types and parameters that a program registration attribute can have.
+3. FSPs configurations: a collection of the FSPs configurations that are available for this Program, including any configuration parameters the FSP needs. See separate section below for more details.
 4. Enable 'scope': If enabled, than 'scope' can be set for both registrations and users of this program, whereby users with a certain scope, can and only see/edit registrations within their scope. See more on [[Registration-scope]].
 
 ### Configurations that change functionality
@@ -109,14 +109,14 @@ A Program Registration Attribute can have the following parameters:
 
 You can specify notification message templates that the 121-Platform automatically sends via SMS or Whatsapp, for example after a Person Affected finished Registration or when a digital voucher is available, or to optionally use when performing bulk actions such as 'include' or 'invite'. Message templates must follow specific keys and are specified per language.
 
-## Add Financial Service Provider Configuration(s)
+## Add FSP Configuration(s)
 
-1. You can include one or more Financial Service Providers Configurations to a program
-2. Per Financial Service Provider Configuration:
+1. You can include one or more FSPs Configurations to a program
+2. Per FSP Configuration:
    1. Label: as displayed in 121-portal.
-   2. Financial service provider name. You can retrieve the available Finacial Servive Provider Names via \<environment>/api/financial-service-providers. This endpoint also contains the required program registration attributes (like phoneNumber) and configuration properties (like password) for each Financial Service Provider
-   3. Financial Service Provider Configuration properties. There are also program-specific settings for the same FSP that is used in multiple programs. For example different login credentials need to be specified per program. This can be done within the 'financialServiceProviders.configuration' attribute of the program configuration file.
-3. Financial Service Providers that you can add to a Financial Service Provider Configuration have the following attributes:
+   2. FSP name. You can retrieve the available Finacial Servive Provider Names via \<environment>/api/fsps. This endpoint also contains the required program registration attributes (like phoneNumber) and configuration properties (like password) for each FSP
+   3. FSP Configuration properties. There are also program-specific settings for the same FSP that is used in multiple programs. For example different login credentials need to be specified per program. This can be done within the 'financialServiceProviders.configuration' attribute of the program configuration file.
+3. FSPs that you can add to a FSP Configuration have the following attributes:
    1. Integration type: 'api' or 'csv' (where the last one means that payment-instructions are exportable from the 121-portal and have to be uploaded into the FSP's portal separately. Afterwards - if configured - reconciliation data from the FSP can be imported back into the 121-portal for overview on the status of transactions.)
    2. Notify on transaction: determines whether or not to automatically send a notification to PA via SMS/WhatsApp after storing the transaction.
-   3. List of attributes that are required for this Financial Service Provider like: phone number or bank account. These attributes need to be matched to the ones you configure in your program. As in if you Financial Service Provider requires the attribute bank account you also have to set it in your program.
+   3. List of attributes that are required for this FSP like: phone number or bank account. These attributes need to be matched to the ones you configure in your program. As in if you FSP requires the attribute bank account you also have to set it in your program.
