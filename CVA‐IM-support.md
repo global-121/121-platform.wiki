@@ -268,17 +268,20 @@ Tips:
 
 ## User management
 - How do I add a new user?
-  - Use `POST /api/users`, with the email as username and generate a strong password
+  - Go to the main menu on the left
+  - Click on `+ Add new user` in the top right
+  - Fill in the name and the email of the new user
+  - The password will be shared with the new user by an automatically generated email
   - The user is created and can now be found in the portal under "Users" in the main menu
   - The user then needs to be added to the correct program
     - *This can also be done by the program team itself* (although the first user with these "user management" rights need to be added by admin)
     - Go to the program
-    - Go to "Team" in the top left corner
-    - Click on "Add team member"
+    - Go to "Team" in the top right corner
+    - Click on `+ Add team member`
     - Search for the team member and give the user the correct role and if necessary scope
 - How do I change the role of a user?
   - The role of a user is set in the portal per program (not on instance level)
-    - You go to the program and click on "Team" in the top left
+    - You go to the program and click on "Team" in the top right
     - You search for the user you want to update and click on the three dots on the right, then "Edit"
     - The role can be changed, then click on "Save"
   - Also see documentation on [Roles and Permissions](https://github.com/global-121/121-platform/wiki/Roles-and-permissions)
