@@ -195,11 +195,11 @@ Tips:
 ## Configuration of program
 - _Explanation of difference between FSP and program questions (and custom attributes? But will be removed?)_
 - How do I add a field after set up of the program?
-  - Use `POST /api/programs/{programId}/program-questions`
+  - Use `POST /api/programs/{programId}/registration-attributes`
 - How do I edit a field after set up of the program?
-  - Use `PATCH /api/programs/{programId}/program-questions/{programQuestionId}`
+  - Use `PATCH /api/programs/{programId}/registration-attributes/{programRegistrationAttributeName}`
 - How do I delete a field after set up of the program?
-  - Use `DELETE /api/programs/{programId}/program-questions/{programQuestionId}`
+  - Use `DELETE /api/programs/{programId}/registration-attributes/{programRegistrationAttributeId}`
 - How do I set up deduplication?
   - In the JSON object of the questions of the program, there is a key called `duplicateCheck`, which has a value of either `true` or `false`
   - If the `duplicateCheck` of a question is set to `true`, this field will be taken into account when exporting the "duplicate report"
@@ -209,7 +209,7 @@ Tips:
   - It is possible to, when importing the registrations (either via Kobo or manual) to concatenate the first and last name into one name field and use this field in the deduplication report, BUT unfortunately, when the first or last name gets updated in the 121 platform, the one field name will not be automatically updated and thus should also be manually updated to not show up in the deduplication report anymore - thus this option is not optimal
   - In short, there is no easy way yet to deduplicate on both first and last name if those are separate questions in the program set up
 - How do I embed a monitoring / PDM dashboard in 121?
-  - Use the `"evaluationDashboardUrl": "example.org"` and/or `"monitoringDashboardUrl": "example.org"` fields in the program (one of the two is going to be removed in the future)
+  - Use the `"monitoringDashboardUrl": "example.org"` field in the program, where you put the public url to the PowerBI dashboard
 - How do I set up inclusion scoring?
   - Inclusion scoring with dropdown questions is done as follows:
     - `{
@@ -251,6 +251,7 @@ Tips:
     }`
 - How do I customize the PA table?
   - Update the question that needs to be shown in the PA table, set `showInPeopleAffectedTable` to `true`
+  - _Note that the PA table is now customizable per person in the UI, not sure if this key-value still has any effect on the program_
 - How can I ensure the correct currency settings in the program?
   - Use the ISO 4217 standard for currency codes. You can find the list of correct codes here:
     - [🔗 ISO 4217 Currency Codes](https://en.wikipedia.org/wiki/ISO_4217)
