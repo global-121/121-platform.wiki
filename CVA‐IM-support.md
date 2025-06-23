@@ -109,10 +109,10 @@ Tips:
 
 #### users
 - `GET /api/programs/{programId}/users/search` - Search for user based on username
-- `POST /api/users` - Sign up new user
+- `POST /api/users` - Sign up new user - Can now also be done via UI
 - `DELETE /api/users/{userId}` - Delete user by userId
 - `POST /api/users/login` - Log in existing user
-- `PATCH /api/users/password` - Reset user password without current password
+- `PATCH /api/users/password` - Reset user password without current password - Can now also be done via UI
 
 ### Tips
 - Note that for PATCH endpoint you do not need to fill all the fields in the body, you can only give the input on the things you want to change
