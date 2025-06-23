@@ -82,7 +82,7 @@ Tips:
 
 #### programs
 - `POST /api/programs` - Create a program - Can now also be done via UI
-  - For more information see: 
+  - For more information see: [Set up of programs](https://github.com/global-121/121-platform/wiki/CVA%E2%80%90IM-support#set-up-of-program)
 - `GET /api/programs/{programId}` - Get program by id
 - `DELETE /api/programs/{programId}` - Delete program and all related data
 - `PATCH /api/programs/{programId}` - Update program
