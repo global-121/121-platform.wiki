@@ -81,8 +81,8 @@ Tips:
 - `PATCH /api/notifications/{programId}/message-templates/{type}/{language}` - Update message template
 
 #### programs
-- `POST /api/programs` - Create a program
-  - _Explanation of creation from Kobo_
+- `POST /api/programs` - Create a program - Can now also be done via UI
+  - For more information see: 
 - `GET /api/programs/{programId}` - Get program by id
 - `DELETE /api/programs/{programId}` - Delete program and all related data
 - `PATCH /api/programs/{programId}` - Update program
