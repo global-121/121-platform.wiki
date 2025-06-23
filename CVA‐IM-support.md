@@ -160,16 +160,16 @@ Tips:
   - Set the Kobo Token and Kobo Asset ID
     - Kobo Token: 
       - Go to your Kobo account > Click in the top right on your account > Account Settings > Security > Kobo Token = API Key
-      - Go to [kobo.ifrc.org/token](https://kobo.ifrc.org/token/) while being logged in as a user with access to the Kobo form (assuming the Kobo form is on the IFRC server)
+      - Or go to [kobo.ifrc.org/token](https://kobo.ifrc.org/token/) while being logged in as a user with access to the Kobo form (assuming the Kobo form is on the IFRC server)
     - Kobo Asset ID: Can be found in the URL of the Kobo form in the 'back-end' (kobo.ifrc.org/#/forms/**[assetID]**/summary)
   - If not there already, create a Kobo user for the instance
-    - Use `POST /api/users`
-    - Define `username` and `displayName` according to convention: `kobo-user@<instance>.121.global` (where "instance" is the name of the instance, eg. "training") and `Kobo User`
+    - Go to Users in the main menu
+    - Click on "Add new user" 
+      - Use convention of email: kobo+registration_<instance>@121.global, and Username = Kobo User
+        - Where "instance" is the name of the instance, eg. "training"
   - Add the Kobo user to the program team of the program that you just created. The role should be to only create registrations.
-    - Go to the program that you just created through the Home page. Then click on `Team` in the program menu.
-    - eg.
-![image](https://github.com/global-121/121-platform/assets/1260402/1bb45126-b71e-45fc-ad8b-cfb709a46c47)
-
+    - Go to the program that you just created through the Home page. Then click on `Team` in the top menu
+    - Add the Kobo user as a team member with role to only CREATE registrations
   - Add the following headers to the REST Service in KOBO - kobo.ifrc.org/#/forms/**[assetID]**/settings/rest
     - `url121` - eg. `https://training.121.global`
     - `username121` - the email address of the kobo user added above, eg. `kobo-user@training.121.global`
