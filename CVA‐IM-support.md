@@ -13,7 +13,8 @@ The 121 product can benefit from CVA-IM support in several ways:
 - The CVA-IM team works in sprints of 2 weeks
   - Sprints of CVA-IM team and 121 team are synchronised (CVA-IM Tuesday and 121 Wednesday)
 - The board related to 121 tasks can be found here: [CVA-IM board 121](https://github.com/orgs/rodekruis/projects/1/views/29)
-  - The product owner of 121 is owner of the backlog
+  - The account managers of 121 are owner of the operational support backlog
+  - The product owner of 121 is owner of the "general" backlog
 
 # How to enter and configure 121
 - Some configurations of the 121 platform can be executed through the 121 Portal, for other configurations you need to use the 121 API endpoints
