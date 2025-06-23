@@ -86,12 +86,17 @@ Tips:
 - `GET /api/programs/{programId}` - Get program by id
 - `DELETE /api/programs/{programId}` - Delete program and all related data
 - `PATCH /api/programs/{programId}` - Update program
-- `GET /api/programs/{programId}/fsp-configuration` - Get all ProgramFspConfigurationEntity for a specific program
-- `POST /api/programs/{programId}/fsp-configuration` - Create ProgramFspConfigurationEntity for a program
-- `PUT /api/programs/{programId}/fsp-configuration/{programFspConfigurationId}` - Update ProgramFsPConfigurationEntity
-- `POST /api/programs/{programId}/program-questions` - Create program question
-- `PATCH /api/programs/{programId}/program-questions/{programQuestionId}` - Update program question
-- `DELETE /api/programs/{programId}/program-questions/{programQuestionId}` - Delete program question and related answers
+- `POST /api/programs/{programId}/registration-attributes` - Create registration attribute
+- `DELETE /api/programs/{programId}/registration-attributes/{programRegistrationAttributeId}` - Delete registration attribute and related answers/data
+- `PATCH /api/programs/{programId}/registration-attributes/{programRegistrationAttributeName}` - Update registration attribute
+
+#### programs/fsp-configurations
+- `GET /api/programs/{programId}/fsp-configurations` - Get all FSP configurations for a specific program
+- `POST /api/programs/{programId}/fsp-configurations` - Create a new FSP configuration for a program
+- `PATCH /api/programs/{programId}/fsp-configurations/{name}` - Update a specific FSP configuration for a program
+- `DELETE /api/programs/{programId}/fsp-configurations/{name}` - Delete a specific FSP configuration
+- `POST /api/programs/{programId}/fsp-configurations/{name}/properties` - Create new properties for a specific FSP configuration
+- `PATCH /api/programs/{programId}/fsp-configurations/{name}/properties/{propertyName}` - Update a property for a specific FSP configuration
 
 #### programs/registrations
 - `PATCH /api/programs/{programId}/registrations` - Bulk update registrations using a CSV file
