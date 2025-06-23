@@ -1,5 +1,12 @@
 This page contains the guidelines we have for 121 Service and 121 Portal development.The intended audience is anyone who wants to develop for the 121-platform. The current code base does not follow all these guidelines, but the intent is that any new code or refactoring follows these guidelines.
 
+## Domain Abbreviation
+
+**Fsp**: Financial Service Provider  
+A Financial Service Provider (Fsp) is an external organization or system integrated with the 121 Platform to facilitate financial transactions, such as payments or voucher distributions, to registrations.
+
+> **Note:** Abbreviations are not used for other domain concepts except those explicitly listed here. All other names should be written in full throughout the codebase.
+
 ## 121 Service
 
 ### A. NestJS Module Dependency Structure and Hierarchy
