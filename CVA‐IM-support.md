@@ -167,9 +167,13 @@ Tips:
     - Click on "Add new user" 
       - Use convention of email: kobo+registration_<instance>@121.global, and Username = Kobo User
         - Where "instance" is the name of the instance, eg. "training"
+    - The password will be sent to the shared Kobo inbox
+    - Save the username and password in the correct Bitwarden collection (Product - 121 > 121 Users > Kobo Users > Convention: Kobo User - Registration - <Instance>
+    - Remove the email from the shared inbox
   - Add the Kobo user to the program team of the program that you just created. The role should be to only create registrations.
     - Go to the program that you just created through the Home page. Then click on `Team` in the top menu
     - Add the Kobo user as a team member with role to only CREATE registrations
+      - If the Kobo user was already created previously, the password should be found in Bitwarden
   - Add the following headers to the REST Service in KOBO - kobo.ifrc.org/#/forms/**[assetID]**/settings/rest
     - `url121` - eg. `https://training.121.global`
     - `username121` - the email address of the kobo user added above, eg. `kobo-user@training.121.global`
