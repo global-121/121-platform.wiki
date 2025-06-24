@@ -12,7 +12,7 @@ For the Onafriq FSP integration to work for any program, some settings need to b
 ONAFRIQ_CORPORATE_CODE
 ```
 
-The value is the corporate code provided by Onafriq. It is `REDCROSSDRC` on Sandbox'.
+The value is the corporate code provided by Onafriq.
 
 ### Password
 
