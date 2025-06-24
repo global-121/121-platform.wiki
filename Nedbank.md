@@ -50,7 +50,7 @@ The value is the password for the TLS certificate.
 
 When a payment is made to a registration with a Nedbank FSP, 'Nedbank Vouchers' are created. These vouchers are represented by a code that is sent via text to the registrations, who can redeem the money at 'cash points'.
 
-After a payment is made in the 121 platform, transactions are created with the status 'waiting' (indicating that the registration still needs to pick up the money). In a nightly cronjob, the latest status of the Nedbank Voucher is retrieved (see the mapping below) and the transaction status is updated accordingly. The updating of voucher status can also be manually triggered by calling: `/api/financial-service-providers/nedbank`.
+After a payment is made in the 121 platform, transactions are created with the status 'waiting' (indicating that the registration still needs to pick up the money). In a nightly cronjob, the latest status of the Nedbank Voucher is retrieved (see the mapping below) and the transaction status is updated accordingly. The updating of voucher status can also be manually triggered by calling: `/api/fsps/nedbank`.
 
 Nedbank voucher statuses can be exported with the 'payment export'.
 
@@ -83,7 +83,7 @@ The client must provide a `paymentReferencePrefix`, which needs to be configured
 To configure the `paymentReferencePrefix` for a specific program, use the following API call:  
 
 ```
-POST api/programs/{programId}/financial-service-provider-configurations/{configuration-name}/properties
+POST api/programs/{programId}/fsp-configurations/{configuration-name}/properties
 ```
 
 With the payload:

@@ -13,7 +13,8 @@ The 121 product can benefit from CVA-IM support in several ways:
 - The CVA-IM team works in sprints of 2 weeks
   - Sprints of CVA-IM team and 121 team are synchronised (CVA-IM Tuesday and 121 Wednesday)
 - The board related to 121 tasks can be found here: [CVA-IM board 121](https://github.com/orgs/rodekruis/projects/1/views/29)
-  - The product owner of 121 is owner of the backlog
+  - The account managers of 121 are owner of the operational support backlog
+  - The product owner of 121 is owner of the "general" backlog
 
 # How to enter and configure 121
 - Some configurations of the 121 platform can be executed through the 121 Portal, for other configurations you need to use the 121 API endpoints
@@ -62,12 +63,12 @@ This part will highlight some API endpoints that have been used as CVA-IM suppor
 Tips:
 - To get the id of the program, go to the program in the portal and check the url, eg: `https://portal.demo.121.global/program/[id]/payment` 
 
-#### financial-service-providers
-- `GET /api/financial-service-providers` - Get all Financial Service Providers
+#### fsps
+- `GET /api/fsps` - Get all FSPs
 
-#### financial-service-providers/intersolve-voucher
-- `GET /api/programs/{programId}/financial-service-providers/intersolve-voucher/instructions` - Get Intersolve voucher instructions image - used by Twilio to include in Whatsapp message
-- `POST /api/programs/{programId}/financial-service-providers/intersolve-voucher/instructions` - Post Intersolve voucher instructions image
+#### fsps/intersolve-voucher
+- `GET /api/programs/{programId}/fsps/intersolve-voucher/instructions` - Get Intersolve voucher instructions image - used by Twilio to include in Whatsapp message
+- `POST /api/programs/{programId}/fsps/intersolve-voucher/instructions` - Post Intersolve voucher instructions image
 
 #### instance
 - `POST /api/scripts/reset` - Reset instance database
@@ -80,17 +81,22 @@ Tips:
 - `PATCH /api/notifications/{programId}/message-templates/{type}/{language}` - Update message template
 
 #### programs
-- `POST /api/programs` - Create a program
-  - _Explanation of creation from Kobo_
+- `POST /api/programs` - Create a program - Can now also be done via UI
+  - For more information see: [Set up of programs](https://github.com/global-121/121-platform/wiki/CVA%E2%80%90IM-support#set-up-of-program)
 - `GET /api/programs/{programId}` - Get program by id
 - `DELETE /api/programs/{programId}` - Delete program and all related data
 - `PATCH /api/programs/{programId}` - Update program
-- `GET /api/programs/{programId}/fsp-configuration` - Get all ProgramFspConfigurationEntity for a specific program
-- `POST /api/programs/{programId}/fsp-configuration` - Create ProgramFspConfigurationEntity for a program
-- `PUT /api/programs/{programId}/fsp-configuration/{programFspConfigurationId}` - Update ProgramFsPConfigurationEntity
-- `POST /api/programs/{programId}/program-questions` - Create program question
-- `PATCH /api/programs/{programId}/program-questions/{programQuestionId}` - Update program question
-- `DELETE /api/programs/{programId}/program-questions/{programQuestionId}` - Delete program question and related answers
+- `POST /api/programs/{programId}/registration-attributes` - Create registration attribute
+- `DELETE /api/programs/{programId}/registration-attributes/{programRegistrationAttributeId}` - Delete registration attribute and related answers/data
+- `PATCH /api/programs/{programId}/registration-attributes/{programRegistrationAttributeName}` - Update registration attribute
+
+#### programs/fsp-configurations
+- `GET /api/programs/{programId}/fsp-configurations` - Get all FSP configurations for a specific program
+- `POST /api/programs/{programId}/fsp-configurations` - Create a new FSP configuration for a program
+- `PATCH /api/programs/{programId}/fsp-configurations/{name}` - Update a specific FSP configuration for a program
+- `DELETE /api/programs/{programId}/fsp-configurations/{name}` - Delete a specific FSP configuration
+- `POST /api/programs/{programId}/fsp-configurations/{name}/properties` - Create new properties for a specific FSP configuration
+- `PATCH /api/programs/{programId}/fsp-configurations/{name}/properties/{propertyName}` - Update a property for a specific FSP configuration
 
 #### programs/registrations
 - `PATCH /api/programs/{programId}/registrations` - Bulk update registrations using a CSV file
@@ -103,10 +109,10 @@ Tips:
 
 #### users
 - `GET /api/programs/{programId}/users/search` - Search for user based on username
-- `POST /api/users` - Sign up new user
+- `POST /api/users` - Sign up new user - Can now also be done via UI
 - `DELETE /api/users/{userId}` - Delete user by userId
 - `POST /api/users/login` - Log in existing user
-- `PATCH /api/users/password` - Reset user password without current password
+- `PATCH /api/users/password` - Reset user password without current password - Can now also be done via UI
 
 ### Tips
 - Note that for PATCH endpoint you do not need to fill all the fields in the body, you can only give the input on the things you want to change
@@ -132,7 +138,7 @@ Tips:
     - Make sure all fields that are going to be part of the program have a `label` (thus calculated fields as well! - incl. scope)
     - Make sure all mandatory questions are in the form, either calculated based on questions or 'static' / default for all registrations. The mandatory fields are: `fspName`, `maxPayments` and `preferredLanguage`. Also make sure the answers to these questions coincide with the options of these fields in 121.
       - The options for `preferredLanguage` are the ISO 2-letter language codes
-      - The options for `fspName` can be obtained by using `GET /api/financial-service-providers`
+      - The options for `fspName` can be obtained by using `GET /api/fsps`
     - Add "Program configuration" questions, like the attributes in the Overview page, and other meta data
       - Review the following template to see which program configurations are necessary: [Template XLS Form](https://rodekruis.sharepoint.com/sites/FCBAVK-510/Gedeelde%20%20documenten/Cash%20IM/Template%20Create%20Program.xlsx?d=w23114ce186614da59c828753bbf94f7a&csf=1&web=1&e=I1e4my) (Last 21 rows in template)
       - There are fields that can contain comma separated values, namely: `fullnameNamingConvention`, `language`, `financialServiceProviders` - _This is not working correctly yet, to review!_
@@ -145,23 +151,29 @@ Tips:
       - NB: One field can only contain one of the two tags. If a field is a FSP question AND it should be a field used for deduplication, this can be done currently by updating the FSP question via the API endpoints, which means it's done on an instance level.
     - FSP questions should have the exact same internal name as in 121, OR the Kobo Connect headers should be changed later to the correct internal name used in 121
       - Each FSP has a standard set of questions (eg. for Visa we need street, postal code, etc. - for AH voucher we need phone number)
-      - The FSP questions (and its internal names) related to a certain FSP can be obtained by using `GET /api/financial-service-providers`
+      - The FSP questions (and its internal names) related to a certain FSP can be obtained by using `GET /api/fsps`
     - Phone number should be called `phoneNumber`
       - Advise is to make phoneNumber a text field in Kobo, so that it can start with a 0
     - Phone number should be including country code
     - Tip: Review if the answers of dropdown fields could expand in the future (eg. for location), and define if it should be better to have this field as text in 121 (should be manually configured later) - Problem is that if in 121 a field is dropdown and the answer received is something that is not an option for that field, 121 does not accept it and the sending of the registration from Kobo to 121 fails (eg. the initial form has two options on location: Den Haag and Amsterdam, thus in 121 these two options are created for the location field. During registration, the team adds a new location: Utrecht - this option is not automatically added to 121 and thus the sending of these registrations from Kobo to 121 will fail! If the field is text in stead of dropdown, this is no issue)
-  - Go to "Create program" in the menu
+  - Go to "+ Add project" in the project overview
   - Set the Kobo Token and Kobo Asset ID
-    - Kobo Token: Go to [kobo.ifrc.org/token](https://kobo.ifrc.org/token/) while being logged in as a user with access to the Kobo form (assuming the Kobo form is on the IFRC server)
+    - Kobo Token: 
+      - Go to your Kobo account > Click in the top right on your account > Account Settings > Security > Kobo Token = API Key
+      - Or go to [kobo.ifrc.org/token](https://kobo.ifrc.org/token/) while being logged in as a user with access to the Kobo form (assuming the Kobo form is on the IFRC server)
     - Kobo Asset ID: Can be found in the URL of the Kobo form in the 'back-end' (kobo.ifrc.org/#/forms/**[assetID]**/summary)
   - If not there already, create a Kobo user for the instance
-    - Use `POST /api/users`
-    - Define `username` and `displayName` according to convention: `kobo-user@<instance>.121.global` (where "instance" is the name of the instance, eg. "training") and `Kobo User`
+    - Go to Users in the main menu
+    - Click on "Add new user" 
+      - Use convention of email: kobo+registration_<instance>@121.global, and Username = Kobo User
+        - Where "instance" is the name of the instance, eg. "training"
+    - The password will be sent to the shared Kobo inbox
+    - Save the username and password in the correct Bitwarden collection (Product - 121 > 121 Users > Kobo Users > Convention: Kobo User - Registration - <Instance>
+    - Remove the email from the shared inbox
   - Add the Kobo user to the program team of the program that you just created. The role should be to only create registrations.
-    - Go to the program that you just created through the Home page. Then click on `Team` in the program menu.
-    - eg.
-![image](https://github.com/global-121/121-platform/assets/1260402/1bb45126-b71e-45fc-ad8b-cfb709a46c47)
-
+    - Go to the program that you just created through the Home page. Then click on `Team` in the top menu
+    - Add the Kobo user as a team member with role to only CREATE registrations
+      - If the Kobo user was already created previously, the password should be found in Bitwarden
   - Add the following headers to the REST Service in KOBO - kobo.ifrc.org/#/forms/**[assetID]**/settings/rest
     - `url121` - eg. `https://training.121.global`
     - `username121` - the email address of the kobo user added above, eg. `kobo-user@training.121.global`
@@ -169,6 +181,7 @@ Tips:
     - and if necessary `programid`
       - `programid` can either be a calculated field within the Kobo form or a static field in the headers. If the programid is not specified in the Kobo form, it should be specified in the headers - If it is both in the headers and in the Kobo form, it will take the programid from the header
       - `programid` can be found in the URL of the newly created program, eg: portal.training.121.global/program/**[programid]**/people-affected
+  - Add the FSP configurations via `POST /api/programs/{programId}/fsp-configurations`
   - Test if it works :)
 - Creation of program fails, what can I check?
   - No option of a dropdown question is set to NaN
@@ -183,26 +196,15 @@ Tips:
 - Program Questions
   - answerType must be one of the following values: numeric, dropdown, tel, text, date
   - questionType must be one of the following values: standard, custom
-- How can I ensure the correct currency settings in the program?
-  -Use the ISO 4217 standard for currency codes. You can find the list of correct codes here:
-  -[🔗 ISO 4217 Currency Codes](https://en.wikipedia.org/wiki/ISO_4217)
 
-- How can I verify if the currency configuration is correct?
-  -You can verify currency configurations using this API:
-  -[🔗 Exchange Rates API](https://benin.121.global/docs/#/exchange-rates/ExchangeRatesController_retrieveAndStoreAllExchangeRates)
-
-
-
-A 20x status code indicates success.
-A 500 error means the currency is unsupported.
 ## Configuration of program
 - _Explanation of difference between FSP and program questions (and custom attributes? But will be removed?)_
 - How do I add a field after set up of the program?
-  - Use `POST /api/programs/{programId}/program-questions`
+  - Use `POST /api/programs/{programId}/registration-attributes`
 - How do I edit a field after set up of the program?
-  - Use `PATCH /api/programs/{programId}/program-questions/{programQuestionId}`
+  - Use `PATCH /api/programs/{programId}/registration-attributes/{programRegistrationAttributeName}`
 - How do I delete a field after set up of the program?
-  - Use `DELETE /api/programs/{programId}/program-questions/{programQuestionId}`
+  - Use `DELETE /api/programs/{programId}/registration-attributes/{programRegistrationAttributeId}`
 - How do I set up deduplication?
   - In the JSON object of the questions of the program, there is a key called `duplicateCheck`, which has a value of either `true` or `false`
   - If the `duplicateCheck` of a question is set to `true`, this field will be taken into account when exporting the "duplicate report"
@@ -212,7 +214,7 @@ A 500 error means the currency is unsupported.
   - It is possible to, when importing the registrations (either via Kobo or manual) to concatenate the first and last name into one name field and use this field in the deduplication report, BUT unfortunately, when the first or last name gets updated in the 121 platform, the one field name will not be automatically updated and thus should also be manually updated to not show up in the deduplication report anymore - thus this option is not optimal
   - In short, there is no easy way yet to deduplicate on both first and last name if those are separate questions in the program set up
 - How do I embed a monitoring / PDM dashboard in 121?
-  - Use the `"evaluationDashboardUrl": "example.org"` and/or `"monitoringDashboardUrl": "example.org"` fields in the program (one of the two is going to be removed in the future)
+  - Use the `"monitoringDashboardUrl": "example.org"` field in the program, where you put the public url to the PowerBI dashboard
 - How do I set up inclusion scoring?
   - Inclusion scoring with dropdown questions is done as follows:
     - `{
@@ -254,20 +256,32 @@ A 500 error means the currency is unsupported.
     }`
 - How do I customize the PA table?
   - Update the question that needs to be shown in the PA table, set `showInPeopleAffectedTable` to `true`
+  - _Note that the PA table is now customizable per person in the UI, not sure if this key-value still has any effect on the program_
+- How can I ensure the correct currency settings in the program?
+  - Use the ISO 4217 standard for currency codes. You can find the list of correct codes here:
+    - [🔗 ISO 4217 Currency Codes](https://en.wikipedia.org/wiki/ISO_4217)
+- How can I verify if the currency configuration is correct?
+  - You can verify currency configurations using this API:
+    - [🔗 Exchange Rates API](https://benin.121.global/docs/#/exchange-rates/ExchangeRatesController_retrieveAndStoreAllExchangeRates)
+    - A 20x status code indicates success.
+    - A 500 error means the currency is unsupported.
 
 ## User management
 - How do I add a new user?
-  - Use `POST /api/users`, with the email as username and generate a strong password
+  - Go to the main menu on the left
+  - Click on `+ Add new user` in the top right
+  - Fill in the name and the email of the new user
+  - The password will be shared with the new user by an automatically generated email
   - The user is created and can now be found in the portal under "Users" in the main menu
   - The user then needs to be added to the correct program
     - *This can also be done by the program team itself* (although the first user with these "user management" rights need to be added by admin)
     - Go to the program
-    - Go to "Team" in the top left corner
-    - Click on "Add team member"
+    - Go to "Team" in the top right corner
+    - Click on `+ Add team member`
     - Search for the team member and give the user the correct role and if necessary scope
 - How do I change the role of a user?
   - The role of a user is set in the portal per program (not on instance level)
-    - You go to the program and click on "Team" in the top left
+    - You go to the program and click on "Team" in the top right
     - You search for the user you want to update and click on the three dots on the right, then "Edit"
     - The role can be changed, then click on "Save"
   - Also see documentation on [Roles and Permissions](https://github.com/global-121/121-platform/wiki/Roles-and-permissions)
@@ -308,7 +322,7 @@ A 500 error means the currency is unsupported.
 | | unblockVisaCard | Message send after a Visa card has been unblocked | no | Hello, your Visa card has been unblocked. You can use the card again. Questions? Contact XXX. Kind regards, the Red Cross |
 | Albert Heijn messages | whatsappPayment | Message that the AH voucher is ready to be send, PA should respond with 'yes' to receive it | yes | Hello, we are ready to send you your Albert Heijn Voucher on Whatsapp. Answer 'yes' to this message to receive your voucher.\nKind regards, Red Cross |
 | | whatsappVoucher | Message with the actual AH voucher | no | Hello, with this message you receive:\n- Your Albert Heijn Voucher (the image with the barcode)\n- Click XXX to see how to use your AH voucher\n\nThe grocery voucher is worth `€[[amount]]`. You can use the grocery voucher in all Albert Heijn supermarkets in the Netherlands and in Belgium. You can use the grocery voucher multiple times, as long as there is money left on it.\n\nQuestions? Please contact XXX\n\nKind regards, Red Cross | 
-| | paymentInstructions | Message send together with the message "whatsappVoucher", which only includes a PNG picture (Intersolve voucher instructions image), used to send payment instructions to the PA | no | ![image](https://github.com/user-attachments/assets/87701c40-99d8-4a54-90d5-525cb06c4b59) _Important! This is not a message template that can be updated through the notifications API endpoint, but should be updated through the following one:_ `/api/programs/{programId}/financial-service-providers/intersolve-voucher/instructions`_, where you can update the payment instructions picture that is sent to the PA_ |
+| | paymentInstructions | Message send together with the message "whatsappVoucher", which only includes a PNG picture (Intersolve voucher instructions image), used to send payment instructions to the PA | no | ![image](https://github.com/user-attachments/assets/87701c40-99d8-4a54-90d5-525cb06c4b59) _Important! This is not a message template that can be updated through the notifications API endpoint, but should be updated through the following one:_ `/api/programs/{programId}/fsps/intersolve-voucher/instructions`_, where you can update the payment instructions picture that is sent to the PA_ |
 | | paymentReminder | Message used only for AH Vouchers, a daily reminder for PAs who did not collect their vouchers yet. The reminder is sent for 3 days and then stops (as not to spam) | no | _No example yet_ |
 
   - Example of how message sending works when updating a status:

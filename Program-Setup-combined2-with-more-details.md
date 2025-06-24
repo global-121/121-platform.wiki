@@ -34,7 +34,7 @@ This guide covers the configuration options for an Instance and the options avai
 
 ### d. Consistency of FSP Questions
 - Ensure FSP questions have the exact same internal name as in the 121 Platform, or adjust the Kobo Connect headers to match the internal names used in the platform.
-- Use GET `/api/financial-service-providers` to obtain the required internal names and question sets for each FSP.
+- Use GET `/api/fsps` to obtain the required internal names and question sets for each FSP.
 
 ### e. Other Important Considerations
 - **Phone Number Formatting:** Ensure the phone number is labeled as `phoneNumber` and includes the country code.
@@ -47,7 +47,7 @@ This guide covers the configuration options for an Instance and the options avai
 - **Set Kobo Token and Asset ID:**
   - **Kobo Token:** Obtain the token from [kobo.ifrc.org/token](https://kobo.ifrc.org/token) while logged in.
   - **Kobo Asset ID:** Find the Asset ID in the URL of the Kobo form in the backend (e.g., `kobo.ifrc.org/#/forms/[assetID]/summary`).
-- If not already done, create a Kobo user for the instance using POST `/api/financial-service-providers`. Add this user to the program team.
+- If not already done, create a Kobo user for the instance using POST `/api/fsps`. Add this user to the program team.
 
 ### b. Configure REST Service in Kobo
 - Add the following headers to the REST Service in Kobo:
@@ -69,7 +69,7 @@ This guide covers the configuration options for an Instance and the options avai
 1. **Program Includes Validation:** Determines if the Validation functionality is enabled. If true, the "Registration" tab in the Portal changes to "Registration and Validation," and People Affected (PA) can attain the status of "Validated."
 2. **Inclusion Criteria:** A collection of questions that a PA must answer during Registration. These criteria, also known as Vulnerability Assessments or Program Questions, determine eligibility for the program. Each criterion can be customized with parameters like scoring and persistence.
 3. **Other PA Custom Attributes:** These are program-specific attributes not directly asked during registration but used to track specific details, such as the local partner organization of a PA or whether a milestone has been completed.
-4. **Financial Service Providers:** A list of FSPs available for the Program, including configuration parameters each FSP requires. Details on configuring FSPs are provided in a separate section below.
+4. **FSPs:** A list of FSPs available for the Program, including configuration parameters each FSP requires. Details on configuring FSPs are provided in a separate section below.
 5. **Enable 'Scope':** If enabled, scope restrictions can be applied to both registrations and users, allowing users with a specific scope to view and edit only the registrations within their assigned scope.
 
 #### Additional Configurations:
@@ -141,7 +141,7 @@ This guide covers the configuration options for an Instance and the options avai
 ### a. Define Message Templates
 - **Notification Templates:** Specify templates for messages automatically sent via SMS or WhatsApp, for example, after a PA completes registration or when a digital voucher becomes available. Message templates must adhere to specific keys and be specified per language.
 
-## 7. Adding Financial Service Providers
+## 7. Adding FSPs
 
 ### a. Add FSPs to the Program
 1. You can include one or more FSPs, with a maximum of one manual (non-API) FSP allowed within a single payment round.

@@ -26,7 +26,7 @@ This guide provides a comprehensive overview of the steps required to set up a p
 
 ### d. Consistency of FSP Questions
 - Ensure FSP questions have the exact same internal name as in the 121 Platform, or adjust the Kobo Connect headers to match the internal names used in the platform.
-- Use GET `/api/financial-service-providers` to obtain the required internal names and question sets for each FSP.
+- Use GET `/api/fsps` to obtain the required internal names and question sets for each FSP.
 
 ### e. Other Important Considerations
 - **Phone Number Formatting:** Ensure the phone number is labeled as `phoneNumber` and includes the country code.
@@ -39,7 +39,7 @@ This guide provides a comprehensive overview of the steps required to set up a p
 - **Set Kobo Token and Asset ID:**
   - **Kobo Token:** Obtain the token from [kobo.ifrc.org/token](https://kobo.ifrc.org/token) while logged in.
   - **Kobo Asset ID:** Find the Asset ID in the URL of the Kobo form in the backend (e.g., `kobo.ifrc.org/#/forms/[assetID]/summary`).
-- If not already done, create a Kobo user for the instance using POST `/api/financial-service-providers`. Add this user to the program team.
+- If not already done, create a Kobo user for the instance using POST `/api/fsps`. Add this user to the program team.
 
 ### b. Configure REST Service in Kobo
 - Add the following headers to the REST Service in Kobo:

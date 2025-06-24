@@ -1,5 +1,12 @@
 This page contains the guidelines we have for 121 Service and 121 Portal development.The intended audience is anyone who wants to develop for the 121-platform. The current code base does not follow all these guidelines, but the intent is that any new code or refactoring follows these guidelines.
 
+## Domain Abbreviation
+
+**Fsp**: Financial Service Provider  
+A Financial Service Provider (Fsp) is an external organization or system integrated with the 121 Platform to facilitate financial transactions, such as payments or voucher distributions, to registrations.
+
+> **Note:** Abbreviations are not used for other domain concepts except those explicitly listed here. All other names should be written in full throughout the codebase.
+
 ## 121 Service
 
 ### A. NestJS Module Dependency Structure and Hierarchy
@@ -25,7 +32,7 @@ This page contains the guidelines we have for 121 Service and 121 Portal develop
 3. A NestJS Module only uses Repositories that belong to their own and Modules lower in the NestJS Module Hierarchy.
 4. Functions do not accept or return Entities.
 5. Enums: each enum in own file. 1 file = 1 enum.
-6. Add suffix "orThrow" to each method where you deliberately throw an error.
+6. Consider adding suffix `OrThrow` to each method where you deliberately throw an error. See [Function Signatures](#c-function-signatures) below too.
 7. Put static function that are used in multiple places in the code in separate 'utils' module. Reference: https://stackoverflow.com/a/40547841
 8. When a service is needed from another module:
     1. Import the full module under 'modules', not just the service under 'providers'
@@ -35,7 +42,7 @@ This page contains the guidelines we have for 121 Service and 121 Portal develop
 
 ### C. Function signatures
 
-1. Add "OrThrow" as suffix the function name, when a function can throw an 'expected' error. For example, when a Get function should always return an Entity, and it throws an error in case nothing was found in the database, then name the function like getSomethingOrThrow().
+1. Consider adding `OrThrow` as the suffix of a function name when a function can throw an 'expected' error. For example, when a Get function should always return an Entity, and it throws an error in case nothing was found in the database, then name the function like `getSomethingOrThrow()`. You don't always need to do this. Don't use other suffixes like `OrFail`.
 2. Functions that only return data from the 121 Platform itself, start with "get", not with "find". For example, a function in a Custom Repository that gets data from the database, is named like getXByY(). For example, if a function gets data from an external system, it can be named like retrieveZ().
 3. TBD if/how we consistently name functions that save, store, and create things, like Entities. Some research is needed if we want to make a conceptual difference between creating Entities vs. "other things", if that results in different naming conventions for Services, Custom Repositories etc., and if/how we want to align with TypeORM naming conventions.
 4. Use interfaces for complex input of public functions in exported services (=shared between modules).
@@ -93,9 +100,9 @@ This page contains the guidelines we have for 121 Service and 121 Portal develop
 ### F. Request and Response Bodies when using 3rd party APIs (e.g. Intersolve API)
 1. Use interfaces.
 2. Name the interfaces like we name DTOs for our 121 Service API. Including the Dto suffix.
-3. Add a "suffix" to identify the external API, for example: TransferRequestSafaricomApiDto. Also for partials.
-4. Put all DTOs for one 3rd party API into its own sub folder under the /dtos folder. For example: /dtos/safaricom-api/
-4. Do not share (partial) DTOs for communication with a 3rd party API and for the 121 Service API, for clear separation of concerns. 
+3. Use the following naming convention for external API DTOs using this format: `{Fsp-name}Api{Operation}{Request|Response}{Body|Headers}` and filename `{fsp-name}-api-{operation}-{request|response}-{body|headers}.dto.ts`. Some examples: `AirtelApiDisbursementRequestHeaders` and `airtel-api-disbursement-request-headers.dto.ts`, or`AirtelApiAuthenticationResponseBody` and `airtel-api-authentication-response-body.dto.ts`. Use the same format for DTO partials.
+4. Put all DTOs for one 3rd party API into its own sub folder under the /dtos folder. For example: `/dtos/safaricom-api/`
+5. Do not share (partial) DTOs for communication with a 3rd party API and for the 121 Service API, for clear separation of concerns.
 
 ### G. Use URL and Header objects for constructing and manipulating URLs and Headers
 
@@ -103,7 +110,6 @@ This page contains the guidelines we have for 121 Service and 121 Portal develop
 2. When constructing URLs, URL parameters or Headers for use with [fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) use the available interfaces/objects for them: [URL](https://developer.mozilla.org/en-US/docs/Web/API/URL) and [Headers ](https://developer.mozilla.org/en-US/docs/Web/API/Headers).
 3. When calling fetch: pass the URL object instance.
 4. When calling fetch: set the Headers object instance as the value for the `headers` property of the option object.
-
 
 ### H. API Design
 
@@ -128,7 +134,7 @@ This page contains the guidelines we have for 121 Service and 121 Portal develop
 
 1. Name things with their full name, do not use abbreviations. Let your IDE auto-complete names, so no RSI because of long names.
 2. Class names are plural for Modules, Controllers and Services. For example: ProgramsModule, ProgramsService, ProgramsController. Reflected in the file names as well. For example: programs.module.ts, programs.service.ts, programs.controller.ts.
-3. Class names are singular for Entities and Repositories. For example: ProgramEntity, with file name: program.entity.ts. And: FinancialServiceProviderRepository, with file name: financial-service-provider.repository.ts.
+3. Class names are singular for Entities and Repositories. For example: ProgramEntity, with file name: program.entity.ts. And: FinancialServiceProviderRepository, with file name: fsp.repository.ts.
 4. Base folder names of a Module are plural. For example: src/programs/
 5. Do not include Enum suffix for Enums, so e.g. DefaultUserRole, not DefaultUserRoleEnum.
 

@@ -11,7 +11,7 @@ services/121-service/src/payments/fsp-integration/intersolve-visa/services/visaS
 To streamline the process of generating debit cards, you can configure and transmit it from the 121 application to Intersolve Visa. The configuration of the cover letter code is managed through the FSP configuration, which integrates the code into our 121 application for program-specific purposes. Subsequently, during card generation, we retrieve this code based on the specific program requirements and send it to Intersolve.
 
 ### How to configure cover letter code by program
-To configure cover letter code use the API call `POST api/programs/{programId}/financial-service-provider-configurations/{name}/properties` with following payload as body to configure it for specific program:
+To configure cover letter code use the API call `POST api/programs/{programId}/fsp-configurations/{name}/properties` with following payload as body to configure it for specific program:
 
 ```
 {
@@ -20,13 +20,13 @@ To configure cover letter code use the API call `POST api/programs/{programId}/f
 }
 ```
 
-*** if there is no cover letter code for Intersolve integration then the payout is going to fail for PAs and it will display error with message `No coverLetterCode found for financial service provider under program ${programId}. Please update the program's financial service provider cofinguration.`
+*** if there is no cover letter code for Intersolve integration then the payout is going to fail for PAs and it will display error with message `No coverLetterCode found for FSP under program ${programId}. Please update the program's financial service provider cofinguration.`
 
 # Configure Brand Code
 To configure and transmit the brand code from the 121 application to Intersolve Visa, you can configure it through the FSP configuration. we retrieve this code based on the specific program requirements and send it to Intersolve accordingly.
 
 ### How to configure brand code by program
-To configure brand code use the API call `POST api/programs/{programId}/financial-service-provider-configurations/{name}/properties` with following payload as body to configure it for specific program:
+To configure brand code use the API call `POST api/programs/{programId}/fsp-configurations/{name}/properties` with following payload as body to configure it for specific program:
 
 ```
 {
@@ -39,7 +39,7 @@ To configure brand code use the API call `POST api/programs/{programId}/financia
 To configure and transmit the funding token code from the 121 application to Intersolve Visa, you can configure it through the FSP configuration. We retrieve this code based on the specific program requirements and send it to Intersolve accordingly.
 
 ### How to configure funding token code by program
-To configure the funding token code use the API call `POST api/programs/{programId}/financial-service-provider-configurations/{name}/properties with following payload as body to configure it for specific program:
+To configure the funding token code use the API call `POST api/programs/{programId}/fsp-configurations/{name}/properties with following payload as body to configure it for specific program:
 
 ```
 {
