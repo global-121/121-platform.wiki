@@ -39,6 +39,7 @@ This Wiki gives more background information on a range of topics that cannot be 
   - [[Commercial Bank of Ethiopia]]
   - [[Excel Payment Instructions FSP]]
   - [[Nedbank]]
+  - [[Onafriq]]
 
 ## Maintaining this documentation
 - [[How to update diagrams in this wiki]]
