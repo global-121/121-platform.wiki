@@ -8,35 +8,21 @@ This graph is automatically generated in development-mode in services/121-servic
 
 Note that the ActionModule and UserModule are omitted from the diagram, because they are imported in almost all other modules, which would negatively affect readability of the diagram, while their functionality is quite straight-forward.
 
-
 ```mermaid
 graph LR
-  CronjobModule-->ExchangeRateModule
-  ExchangeRateModule-->UserModule
+  ExchangeRatesModule-->UserModule
   UserModule-->EmailsModule
   MessageTemplateModule-->UserModule
   MessageTemplateModule-->ProgramAttributesModule
   ProgramModule-->ActionsModule
   ActionsModule-->UserModule
   ProgramModule-->UserModule
-  ProgramModule-->FinancialServiceProvidersModule
-  FinancialServiceProvidersModule-->UserModule
+  ProgramModule-->FspsModule
+  FspsModule-->UserModule
   ProgramModule-->LookupModule
   ProgramModule-->ProgramAttributesModule
   ProgramModule-->KoboConnectModule
-  ProgramModule-->ProgramFinancialServiceProviderConfigurationsModule
-  ProgramFinancialServiceProviderConfigurationsModule-->TransactionsModule
-  TransactionsModule-->UserModule
-  TransactionsModule-->ActionsModule
-  TransactionsModule-->MessageQueuesModule
-  MessageQueuesModule-->ProgramAttributesModule
-  MessageQueuesModule-->RegistrationDataModule
-  MessageQueuesModule-->QueuesModule
-  TransactionsModule-->MessageTemplateModule
-  TransactionsModule-->RegistrationUtilsModule
-  RegistrationUtilsModule-->RegistrationDataModule
-  TransactionsModule-->EventsModule
-  EventsModule-->UserModule
+  ProgramModule-->ProgramFspConfigurationsModule
   ProgramModule-->IntersolveVisaModule
   IntersolveVisaModule-->UserModule
   OrganizationModule-->UserModule
@@ -46,16 +32,27 @@ graph LR
   WhatsappModule-->MessageTemplateModule
   MessageModule-->SmsModule
   MessageModule-->MessageQueuesModule
+  MessageQueuesModule-->ProgramAttributesModule
+  MessageQueuesModule-->RegistrationDataModule
+  MessageQueuesModule-->QueuesRegistryModule
   MessageModule-->IntersolveVoucherModule
   IntersolveVoucherModule-->ImageCodeModule
   IntersolveVoucherModule-->UserModule
   IntersolveVoucherModule-->TransactionsModule
+  TransactionsModule-->UserModule
+  TransactionsModule-->ActionsModule
+  TransactionsModule-->MessageQueuesModule
+  TransactionsModule-->MessageTemplateModule
+  TransactionsModule-->RegistrationUtilsModule
+  RegistrationUtilsModule-->RegistrationDataModule
+  TransactionsModule-->EventsModule
+  EventsModule-->UserModule
   IntersolveVoucherModule-->MessageQueuesModule
   IntersolveVoucherModule-->MessageTemplateModule
   IntersolveVoucherModule-->RegistrationDataModule
   IntersolveVoucherModule-->RegistrationUtilsModule
   IntersolveVoucherModule-->RedisModule
-  IntersolveVoucherModule-->QueuesModule
+  IntersolveVoucherModule-->QueuesRegistryModule
   MessageModule-->MessageTemplateModule
   MessageModule-->ProgramModule
   MetricsModule-->UserModule
@@ -64,14 +61,14 @@ graph LR
   RegistrationsModule-->LookupModule
   RegistrationsModule-->ActionsModule
   RegistrationsModule-->ProgramModule
-  RegistrationsModule-->FinancialServiceProvidersModule
+  RegistrationsModule-->FspsModule
   RegistrationsModule-->MessageQueuesModule
   RegistrationsModule-->IntersolveVisaModule
   RegistrationsModule-->RegistrationDataModule
   RegistrationsModule-->RegistrationUtilsModule
   RegistrationsModule-->EventsModule
-  RegistrationsModule-->ProgramFinancialServiceProviderConfigurationsModule
-  RegistrationsModule-->QueuesModule
+  RegistrationsModule-->ProgramFspConfigurationsModule
+  RegistrationsModule-->QueuesRegistryModule
   MetricsModule-->ActionsModule
   MetricsModule-->PaymentsModule
   PaymentsModule-->UserModule
@@ -81,7 +78,11 @@ graph LR
   PaymentsModule-->TransactionsModule
   PaymentsModule-->SafaricomModule
   SafaricomModule-->RedisModule
-  SafaricomModule-->QueuesModule
+  SafaricomModule-->QueuesRegistryModule
+  PaymentsModule-->NedbankModule
+  PaymentsModule-->OnafriqModule
+  OnafriqModule-->RedisModule
+  OnafriqModule-->QueuesRegistryModule
   PaymentsModule-->ExcelModule
   ExcelModule-->TransactionsModule
   ExcelModule-->RegistrationsModule
@@ -89,16 +90,16 @@ graph LR
   CommercialBankEthiopiaModule-->TransactionsModule
   CommercialBankEthiopiaModule-->UserModule
   CommercialBankEthiopiaModule-->RedisModule
-  CommercialBankEthiopiaModule-->QueuesModule
+  CommercialBankEthiopiaModule-->QueuesRegistryModule
   PaymentsModule-->RegistrationsModule
   PaymentsModule-->ProgramModule
   PaymentsModule-->RegistrationUtilsModule
   PaymentsModule-->RegistrationDataModule
   PaymentsModule-->TransactionQueuesModule
   TransactionQueuesModule-->RedisModule
-  TransactionQueuesModule-->QueuesModule
-  PaymentsModule-->FinancialServiceProvidersModule
-  PaymentsModule-->ProgramFinancialServiceProviderConfigurationsModule
+  TransactionQueuesModule-->QueuesRegistryModule
+  PaymentsModule-->FspsModule
+  PaymentsModule-->ProgramFspConfigurationsModule
   PaymentsModule-->RedisModule
   MetricsModule-->IntersolveVisaModule
   MetricsModule-->IntersolveVoucherModule
@@ -111,7 +112,9 @@ graph LR
   MessageIncomingModule-->MessageQueuesModule
   MessageIncomingModule-->MessageTemplateModule
   MessageIncomingModule-->RegistrationDataModule
-  MessageIncomingModule-->QueuesModule
+  MessageIncomingModule-->QueuesRegistryModule
+  NedbankReconciliationModule-->NedbankModule
+  NedbankReconciliationModule-->TransactionsModule
   NoteModule-->RegistrationsModule
   NoteModule-->UserModule
   ActivitiesModule-->NoteModule
@@ -122,14 +125,33 @@ graph LR
   TransactionJobProcessorsModule-->RedisModule
   TransactionJobProcessorsModule-->IntersolveVisaModule
   TransactionJobProcessorsModule-->SafaricomModule
-  TransactionJobProcessorsModule-->ProgramFinancialServiceProviderConfigurationsModule
+  TransactionJobProcessorsModule-->NedbankModule
+  TransactionJobProcessorsModule-->ProgramFspConfigurationsModule
+  TransactionJobProcessorsModule-->OnafriqModule
   TransactionJobProcessorsModule-->RegistrationsModule
   TransactionJobProcessorsModule-->ProgramModule
   TransactionJobProcessorsModule-->TransactionsModule
   TransactionJobProcessorsModule-->MessageQueuesModule
-  TransactionJobProcessorsModule-->FinancialServiceProvidersModule
+  TransactionJobProcessorsModule-->FspsModule
   TransactionJobProcessorsModule-->EventsModule
   TransactionJobProcessorsModule-->MessageTemplateModule
-  FinancialServiceProviderCallbackJobProcessorsModule-->RedisModule
-  FinancialServiceProviderCallbackJobProcessorsModule-->SafaricomModule
+  CommercialBankEthiopiaReconciliationModule-->CommercialBankEthiopiaModule
+  CommercialBankEthiopiaReconciliationModule-->RegistrationsModule
+  ExcelReconcilicationModule-->ActionsModule
+  ExcelReconcilicationModule-->TransactionsModule
+  ExcelReconcilicationModule-->ExcelModule
+  ExcelReconcilicationModule-->RegistrationsModule
+  IntersolveVisaReconciliationModule-->IntersolveVisaModule
+  IntersolveVoucherReconciliationModule-->IntersolveVoucherModule
+  IntersolveVoucherReconciliationModule-->ProgramModule
+  IntersolveVoucherReconciliationModule-->ProgramFspConfigurationsModule
+  SafaricomReconciliationModule-->SafaricomModule
+  SafaricomReconciliationModule-->RedisModule
+  SafaricomReconciliationModule-->TransactionsModule
+  SafaricomReconciliationModule-->QueuesRegistryModule
+  OnafriqReconciliationModule-->OnafriqModule
+  OnafriqReconciliationModule-->RedisModule
+  OnafriqReconciliationModule-->TransactionsModule
+  OnafriqReconciliationModule-->QueuesRegistryModule
 ```
+
