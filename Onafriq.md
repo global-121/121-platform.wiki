@@ -59,6 +59,8 @@ To be able to receive transaction status updates via callback, you have to confi
 
 You can configure the callback URL simply by calling the `POST /api/fsps/onafriq/webhook/subscribe` endpoint. The right URL does not need to be passed, but is constructed from code. 
 
+**IMPORTANT**: There is a delay for the `callbackUrl` to be effectively updated. Even though the available GET /webhook/{ONAFRIQ_CORPORATE_CODE} immediately returns the updated `callbackUrl`, in practice callbacks related to transactions created after the webhook update are still sent to the old `callbackUrl` for some time. This delay is around 30 minutes according to Onafriq, but to be on the safe side it is good to take at least 2 hours.
+
 ## Configuration
 
 121 uses the Mobile wallet flow of Onafriq, where money is transferred from a sender mobile wallet to the recipients mobile wallet. Onafriq offers also Bank or Cash Pick Up transactions, but 121 does not use those at the moment.
