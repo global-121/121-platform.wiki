@@ -4,7 +4,7 @@ The following diagram shows the Statuses that a Registration can have during a P
 
 ## Description of each Status
 
-- Registered: a Registration was created
+- New: a Registration was created
 - Validated: a Registration was validated in the Portal
 - Declined: a Registration was declined
 - Included: a Registration was included for receiving payments via the 121 Portal

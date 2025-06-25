@@ -17,7 +17,7 @@ Notes for data to import:
 
 ## Import Registrations
 
-This feature can be used to directly import People Affected as registrations in the 121 portal with status 'registered'.
+This feature can be used to directly import People Affected as registrations in the 121 portal with status 'new'.
 
 For now this feature is mostly used for developing/testing/demo'ing purposes and not in actual programs. This documentation should be further expanded once that situation changes.
 

@@ -26,7 +26,7 @@
   - Example of how message sending works when updating a status:
     - ![image](https://github.com/global-121/121-platform/assets/26870656/2d2a16fc-1f0f-45cb-b3c8-4e201675661a)
   - Changing a PA to these statuses does not have the option to send a message or send an automated message:
-    - registered
+    - new
       - Note: There is an issue on the backlog to implement this: [Automatically send message upon registration](https://dev.azure.com/redcrossnl/121%20Platform/_backlogs/backlog/121%20Development%20Team/Backlog%20items/?workitem=25522)
     - validated
     - declined
