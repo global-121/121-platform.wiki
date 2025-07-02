@@ -18,5 +18,8 @@ The term Actors is part of the Unified Modeling Language (UML). See for more inf
 - Intersolve: an FSP operating in The Netherlands that a.o. can deliver digital supermarket vouchers
 - VodaCash: an FSP operating in Democratic Republic of Congo, part of VodaCom
 - Safaricom: an FSP operating in Kenya, for using M-PESA mobile money
-- Commercial Bank of Ethiopia: a bank operating in Ethiopia
+- Onafriq: an FSP aggregator operating in many countries, for now implemented only to pay out mobile money in CDF to Vodacom recipients in DRC
+- Nedbank: an FSP operating in South Africa, sending out vouchers
+- Airtel: an FSP operating in Zambia
+- Commercial Bank of Ethiopia: an FSP bank operating in Ethiopia
 - Microsoft Entra ID: an external system used to provide Single Sign-On (SSO) for 121 Portal Users
