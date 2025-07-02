@@ -14,7 +14,3 @@ A Swagger UI generated from the code, when you have the 121 Service running loca
 
 http://localhost:3000/docs/
 
-## [[121 Service Queues]]
-
-A diagram modeling the Redis queues used in the 121 Service.
-
