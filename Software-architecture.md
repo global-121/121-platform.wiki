@@ -18,9 +18,8 @@ Diagrams that model the behavior of the 121 Platform.
 
 1. [[Actors]]: a UML Use Case Diagram documenting the Actors for the system.
 2. [[Business Processes]]: a non-UML diagram giving a categorized overview of all business processes in scope for the system
-3. [[Elementary Business Processes]]: a UML Use Case Diagram for each Elementary Business Process that is relevant and valuable to document in more detail than only having it in the Business Processes diagram
-4. [[Use cases]]: a UML Activity Diagram for each Use Case from the Elementary Business Process Use Case Diagrams that is relevant and valuable to document in more detail
-5. [[Registration Status]]: a UML State Machine Diagram documenting the statuses of a Registration
+3. [[Use cases]]: a UML Activity Diagram for each Use Case that is relevant and valuable to document in more detail
+4. [[Registration Status]]: a UML State Machine Diagram documenting the statuses of a Registration
 
 ## [[121 Service]]
 
