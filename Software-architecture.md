@@ -17,9 +17,8 @@ A categorized list of system requirements for the 121 Platform, both non-functio
 Diagrams that model the behavior of the 121 Platform.
 
 1. [[Actors]]: a UML Use Case Diagram documenting the Actors for the system.
-2. [[Business Processes]]: a non-UML diagram giving a categorized overview of all business processes in scope for the system
-3. [[Use cases]]: a UML Activity Diagram for each Use Case that is relevant and valuable to document in more detail
-4. [[Registration Status]]: a UML State Machine Diagram documenting the statuses of a Registration
+2. [[Use cases]]: a UML Activity Diagram for each Use Case that is relevant and valuable to document in more detail
+3. [[Registration Status]]: a UML State Machine Diagram documenting the statuses of a Registration
 
 ## [[121 Service]]
 
