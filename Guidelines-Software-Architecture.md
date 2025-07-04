@@ -1,4 +1,4 @@
-This page contains the guidelines we have for 121 Service and 121 Portal development.The intended audience is anyone who wants to develop for the 121-platform. The current code base does not follow all these guidelines, but the intent is that any new code or refactoring follows these guidelines.
+This page contains the guidelines we have for 121 Service (and mock-service) development.The intended audience is anyone who wants to develop for the 121-platform. The current code base does not follow all these guidelines, but the intent is that any new code or refactoring follows these guidelines.
 
 ## Domain Abbreviation
 
@@ -7,7 +7,7 @@ A Financial Service Provider (Fsp) is an external organization or system integra
 
 > **Note:** Abbreviations are not used for other domain concepts except those explicitly listed here. All other names should be written in full throughout the codebase.
 
-## 121 Service
+## Guidelines
 
 ### A. NestJS Module Dependency Structure and Hierarchy
 
@@ -154,57 +154,3 @@ A Financial Service Provider (Fsp) is an external organization or system integra
     2. include `| null` as part of their TS type when they are `nullable: true`
 10. In Entity definition: if a column must contain a value, then do not add the "nullable: true" property (I have seen this in various places)
 11. Entities: for FK object properties, use the full name of the foreign entity. For example, IntersolveVisaCustomer.intersolveVisaParentWallet and not IntersolveVisaCustomer.parentWallet.
-
-
-
-## 121 Portal
-
-### File / Folder structure
-
-This is our desired file & folder structure:
-
-```md
-app
-├── components
-│   └── component-name
-│       ├── component-name.component.html
-│       ├── component-name.component.scss
-│       ├── component-name.component.spec.ts
-│       └── component-name.component.ts
-├── directives
-│   ├── directive-name.directive.spec.ts
-│   └── directive-name.directive.ts
-├── enums
-│   └── enum-name.enum.ts
-├── mocks
-│   ├── mock-name.mock.ts
-│   └── helpers.ts
-├── models
-│   ├── model-name.api.model.ts
-│   └── model-name.model.ts
-├── pages/
-│   └── page-name/
-│       ├── components/
-|       |   └── page-specific-component/
-|       |       ├── ...
-│       ├── page-name.module.ts
-│       ├── page-name.page.html
-│       ├── page-name.page.scss
-│       └── page-name.page.ts
-└── services
-    ├── service-name.service.spec.ts
-    └── service-name.service.ts
-```
-
-- No new top-level (ie. direct descendants of `app`) folders should be added.
-- Domain-specific folders should be inside `app/pages`
-- The `models` folder should only contain the representation of entities that come from the backend
-- A domain-specific folder (such as `app/pages/payment`) or a top-level component folder (such as `app/components/data-table`) can replicate app's top-level folder structure. For example, we could have a `components` and `directives` folder within `app/pages/payments` or an `enum` folder/file within `app/components/data-table`.
-
-**When creating a new component/enum/directive, where do I put it?**
-
-By default, create it close to where it would be used. (ie. create a component that is specific to `payments` within the `payments` domain). 
-
-Only move it to the equivalent top-level folder when
-- It will inevitably be used by more than one domain (eg. a design atom like `Button`)
-- It becomes used by more than one domain

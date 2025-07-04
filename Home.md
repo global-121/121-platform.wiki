@@ -2,8 +2,6 @@ This Wiki gives more background information on a range of topics that cannot be 
 
 ## Software Architecture
 - [[Software Architecture]]
-- [[Integrations with external systems]]
-- [[Portal Development Guidelines]]
 
 ## Testing
 - [[Which tests to automate as Unit and Integration Tests]]

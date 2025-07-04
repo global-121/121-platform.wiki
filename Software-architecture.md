@@ -4,13 +4,14 @@ The intended audience is at the moment mostly the 121 Development Team itself, t
 
 Understanding of UML diagrams and terminology is assumed.
 
-## [[Guidelines Software Architecture]]
+## Guidelines Software Architecture
 
-Guidelines we follow while working on the 121 service.
+1. [[Guidelines Software Architecture]] Guidelines we follow while working on the 121 service.
+2. [[Portal Development Guidelines]] Guidelines we follow while working on the 121 portal.
 
-## [[Requirements]]
+## Requirements
 
-A categorized list of system requirements for the 121 Platform, both non-functional and high-level functional. More detailed functional requirements are modeled into diagrams. See below. 
+[[Requirements]] A categorized list of system requirements for the 121 Platform, both non-functional and high-level functional. More detailed functional requirements are modeled into diagrams. See below. 
 
 ## Behavioral diagrams
 
@@ -20,6 +21,10 @@ Diagrams that model the behavior of the 121 Platform.
 2. [[Use cases]]: a UML Activity Diagram for each Use Case that is relevant and valuable to document in more detail
 3. [[Registration Status]]: a UML State Machine Diagram documenting the statuses of a Registration
 
-## [[121 Service]]
+## 121 Service
 
-A page with various diagrams of the 121 Service, which is the server-side "back-end" of the system.
+[[121 Service]] A page with various diagrams of the 121 Service, which is the server-side "back-end" of the system.
+
+## Integrations with external systems
+
+[[Integrations with external systems]] A diagram that shows integrations with external systems
