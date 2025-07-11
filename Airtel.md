@@ -2,6 +2,10 @@
 
 This page contains information about configuring the Airtel FSP integration in a 121 Platform Instance.
 
+## Allow IP
+
+Add the IP address from which you want to send requests in the [Airtel Dashboard](https://developers.airtel.africa/developer/dashboard/17875/22501/ipwhitelist?key=TEST&info=1)
+
 ## Configure Environment Variables
 
 For the Airtel FSP integration to work for any program, some settings need to be configured via environment variables:
