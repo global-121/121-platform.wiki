@@ -53,6 +53,14 @@ ONAFRIQ_COUNTRY_CODE
 
 The value is the country code, e.g. 'CD' for DRC. Currently 121 is set up only for country DRC.
 
+### Sender details
+
+Sender account details ONAFRIQ_SENDER_{MSISDN/NAME/SURNAME/DOB/DOCUMENT_ID/DOCUMENT_TYPE} are needed. They should identify the wallet from which money is transferred.
+
+### SFTP credentials
+
+Sftp credentials ONAFRIQ_SFTP_{HOST/PORT/USERNAME/PASSWORD} are needed for sending the daily reconciliation report to Onafriq.
+
 ## Subscribe to webhook
 
 To be able to receive transaction status updates via callback, you have to configure the callback url once for every new environment (or again, when 121's callback URL would change for any reason. The 121 dev team will inform you of this.)
