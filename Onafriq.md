@@ -59,7 +59,7 @@ Sender account details ONAFRIQ_SENDER_{MSISDN/NAME/SURNAME/DOB/DOCUMENT_ID/DOCUM
 
 ### SFTP credentials
 
-Sftp credentials ONAFRIQ_SFTP_{HOST/PORT/USERNAME/PASSWORD} are needed for sending the daily reconciliation report to Onafriq.
+Sftp credentials ONAFRIQ_SFTP_{HOST/PORT/USERNAME/PASSPHRASE} are needed for sending the daily reconciliation report to Onafriq. Additionally, you need a private key file.
 
 ## Subscribe to webhook
 
