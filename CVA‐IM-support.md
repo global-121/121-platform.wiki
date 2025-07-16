@@ -247,7 +247,7 @@ Tips:
     `{
       "name": "dragon",
       "label": {
-        "en": "Dragon count",
+        "en": "Dragon count"
       },
       "answerType": "numeric",
       "scoring": {
