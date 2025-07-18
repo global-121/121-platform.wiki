@@ -59,7 +59,7 @@ The PIN is non-versioned, this public key _is_ versioned.
 AIRTEL_ENABLED
 ```
 
-Set this to true to enable Airtel
+Set this to true to enable Airtel for a specific instance.
 
 ## Configuration
 
