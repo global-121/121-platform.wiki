@@ -53,6 +53,14 @@ This value is a 1024-bit RSA public key and can be found in the [Airtel document
 
 The PIN is non-versioned, this public key _is_ versioned.
 
+### Enable airtel
+
+```plaintext
+AIRTEL_ENABLED
+```
+
+Set this to true to enable Airtel
+
 ## Configuration
 
 121 uses the disbursement flow of Airtel, where money is transferred from a sender mobile wallet to the recipients mobile wallet.
