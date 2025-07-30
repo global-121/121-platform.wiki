@@ -165,7 +165,7 @@ Tips:
   - If not there already, create a Kobo user for the instance
     - Go to Users in the main menu
     - Click on "Add new user" 
-      - Use convention of email: kobo+registration_< instance >@121.global, and Username = Kobo User
+      - Use convention of email: kobo+registration_< instance >@121.global, and Username = Kobo Registration User
         - Where "instance" is the name of the instance, eg. "training"
     - The password will be sent to the shared Kobo inbox
     - Save the username and password in the correct Bitwarden collection (Product - 121 > 121 Users > Kobo Users > Convention: Kobo User - Registration - <Instance>
