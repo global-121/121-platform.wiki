@@ -168,7 +168,7 @@ Tips:
       - Use convention of email: kobo+registration_< instance >@121.global, and Username = Kobo Registration User
         - Where "instance" is the name of the instance, eg. "training"
     - The password will be sent to the shared Kobo inbox
-    - Save the username and password in the correct Bitwarden collection (Product - 121 > 121 Users > Kobo Users > Convention: Kobo User - Registration - <Instance>
+    - Save the username and password in the correct Bitwarden collection (Product - 121 > 121 Users > Kobo Users > Convention: Kobo User - Registration - < Instance >
     - Remove the email from the shared inbox
   - Add the Kobo user to the program team of the program that you just created. The role should be to only create registrations.
     - Go to the program that you just created through the Home page. Then click on `Team` in the top menu
