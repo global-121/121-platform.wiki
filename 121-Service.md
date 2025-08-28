@@ -4,10 +4,6 @@ This page contains links to software architecture documentation of the 121 Servi
 
 Diagrams showing the inter-dependencies of the main NestJS Modules of the 121 Service.
 
-## [[Entity Relationship Diagram]]
-
-A generated Entity Relationship Diagram (ERD) of the Database of the 121 Service.
-
 ## 121 Service API
 
 A Swagger UI generated from the code, when you have the 121 Service running locally probably at: 
