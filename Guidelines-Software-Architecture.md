@@ -155,7 +155,7 @@ A Financial Service Provider (Fsp) is an external organization or system integra
 10. In Entity definition: if a column must contain a value, then do not add the "nullable: true" property (I have seen this in various places)
 11. Entities: for FK object properties, use the full name of the foreign entity. For example, IntersolveVisaCustomer.intersolveVisaParentWallet and not IntersolveVisaCustomer.parentWallet.
 
-### H. Exceptions
+### K. Exceptions
 
 You can use [exceptions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling#exception_handling_statements) in the 121 Platform for control flow. In the backend (121 service) they can also be used to hook into NestJS which translates them into standards compliant HTTP exceptions. To do this you should use the NestJS-builtin [HTTPException](https://docs.nestjs.com/exception-filters#built-in-http-exceptions). You may also use one of its baseclasses but we generally stick to the base `HTTPException`.
 
