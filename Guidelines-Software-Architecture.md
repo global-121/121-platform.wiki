@@ -38,6 +38,7 @@ A Financial Service Provider (Fsp) is an external organization or system integra
     1. Import the full module under 'modules', not just the service under 'providers'
     2. The above also applies for repositories
     3. This way there is no need to import entities in other modules 
+9. When there are multiple files of one type (`service.ts`/`entity.ts`/`dto.ts`/etc) in a module folder, put them in a subfolder, respectively called `services`/`entities`/`dtos`/etc. If there are is just one file of a type, this is not necessary, but still allowed.
 
 
 ### C. Function signatures

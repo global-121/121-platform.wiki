@@ -114,7 +114,7 @@ You can specify notification message templates that the 121-Platform automatical
 1. You can include one or more FSPs Configurations to a program
 2. Per FSP Configuration:
    1. Label: as displayed in 121-portal.
-   2. FSP name. You can retrieve the available Finacial Servive Provider Names via \<environment>/api/fsps. This endpoint also contains the required program registration attributes (like phoneNumber) and configuration properties (like password) for each FSP
+   2. FSP name. You can retrieve the available Financial Service Provider Names via \<environment>/api/fsps. This endpoint also contains the required program registration attributes (like phoneNumber) and configuration properties (like password) for each FSP
    3. FSP Configuration properties. There are also program-specific settings for the same FSP that is used in multiple programs. For example different login credentials need to be specified per program. This can be done within the 'financialServiceProviders.configuration' attribute of the program configuration file.
 3. FSPs that you can add to a FSP Configuration have the following attributes:
    1. Integration type: 'api' or 'csv' (where the last one means that payment-instructions are exportable from the 121-portal and have to be uploaded into the FSP's portal separately. Afterwards - if configured - reconciliation data from the FSP can be imported back into the 121-portal for overview on the status of transactions.)
