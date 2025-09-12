@@ -42,6 +42,11 @@ Only move it to the equivalent top-level folder when
 - It will inevitably be used by more than one domain (eg. a design atom like `Button`)
 - It becomes used by more than one domain
 
+
+### Naming Consistency Between Frontend and Backend
+
+To reduce confusion and avoid costly refactors, **frontend naming should closely match backend naming**, unless there is a very good reason not to. If a name differs in design vs. code, raise it early during refinement or development. A conscious decision should then be made to rename it in both the frontend and backend, based on the estimated effort. Consider third-party API integrations as part of this effort estimation.
+
 ## Components
 
 ### Creating components
@@ -75,9 +80,4 @@ Items with the 🤖 emoji happen automatically when using `ng generate component
 - Make sure to use "`*-start`/`*-end`" instead of "`*-left`/`*-right`" in positioning/margin properties/classes
   - This increases support for RTL in the future
   - eg. `ms-0 ps-0` instead of `ml-0 pl-0`
-
-### Naming Consistency Between Frontend and Backend
-
-To reduce confusion and avoid costly refactors, **frontend naming should closely match backend naming**, unless there is a very good reason not to. If a name differs in design vs. code, raise it early during refinement or development. A conscious decision should then be made to rename it in both the frontend and backend, based on the estimated effort. Consider third-party API integrations as part of this effort estimation.
-
 
