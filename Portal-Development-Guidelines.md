@@ -75,3 +75,8 @@ Items with the 🤖 emoji happen automatically when using `ng generate component
 - Make sure to use "`*-start`/`*-end`" instead of "`*-left`/`*-right`" in positioning/margin properties/classes
   - This increases support for RTL in the future
   - eg. `ms-0 ps-0` instead of `ml-0 pl-0`
+
+### Naming Guidelines
+
+To reduce confusion and avoid costly refactors, **frontend naming should closely match backend naming**—, unless their is a very good reason not to. If a name differs in design vs. code, raise it early during refinement or development. A conscious decision should than be taken to rename it in both the FE and BE based on the estimated effort of this rename. Consider third party API integration in this effort estimation.
+
