@@ -5,7 +5,7 @@ This page contains documentation for a selection of Use Cases of an [[Elementary
 
 [[/images/use-case-log-in-via-sso-against-multi-tenant-app.drawio.png]]
 
-## Use case: Do a Payment Intersolve Voucher
+## Use case: Process Intersolve Voucher Transaction Job
 
 [[/images/use-case-process-intersolve-voucher-transaction-job.drawio.png]]
 
@@ -45,8 +45,7 @@ This page contains documentation for a selection of Use Cases of an [[Elementary
 
 [[/images/use-case-process-onafriq-callback-job.drawio.png]]
 
-## Use case: Do a Payment Commercial Bank of Ethiopia
-
+## Use case: Process Commercial Bank of Ethiopia Transaction Job
 [[/images/use-case-send-payment-instructions-commercial-bank-of-ethiopia.drawio.png]]
 
 ## Use case: Process Nedbank Transaction Job
