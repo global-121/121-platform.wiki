@@ -45,7 +45,7 @@ Currently only supports the configuration of the following properties:
 6. Currency: the currency in which the People Affected are paid out. Is only shown in the Dashboard and has no effect on any functionality.
 7. Fullname Naming Convention: the names of the fields that make up the 'name' column in exports.
 8. About program: description with details about the program.
-9. Number of targeted PAs: is shown per program in the program-overview page of the portal.
+9. Number of targeted registrations: is shown per program in the program-overview page of the portal.
 10. Description: general description about program. Shown in programs overview in portal.
 
 ### Creating a program with an API call

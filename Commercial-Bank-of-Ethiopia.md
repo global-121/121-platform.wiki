@@ -54,4 +54,4 @@ To configure the `password` use the API call with: (_Replace `MY-CLIENT-PASSWORD
 ```
 
 
-If there is no configured username and password for the program then the payment is going to fail for PAs and it will display an error message about this on the screen.
+If there is no configured username and password for the program then the payment is going to fail for registrations and it will display an error message about this on the screen.

@@ -121,7 +121,7 @@ Most readers of this guide are likely familiar with writing automated tests. You
 test('[27493] Navigate to programme', async ({ page }) => {
   const homePage = new HomePage(page);
 
-  await test.step('Should open PAs for registration', async () => {
+  await test.step('Should open registrations for registration', async () => {
     await homePage.navigateToProgramme(NLRCProgram.titlePortal.en);
   });
 });
