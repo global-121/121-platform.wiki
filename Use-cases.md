@@ -7,7 +7,7 @@ This page contains documentation for a selection of Use Cases of an [[Elementary
 
 ## Use case: Do a Payment Intersolve Voucher
 
-[[/images/use-case-send-payment-instructions-intersolve-voucher.drawio.png]]
+[[/images/use-case-process-intersolve-voucher-transaction-job.drawio.png]]
 
 ## Use case: Send status callback Intersolve Voucher
 
