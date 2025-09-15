@@ -56,10 +56,6 @@ graph LR
   IntersolveVoucherReconciliationModule-->ProgramFspConfigurationsModule
   CronjobModule-->CommercialBankEthiopiaReconciliationModule
   CommercialBankEthiopiaReconciliationModule-->CommercialBankEthiopiaModule
-  CommercialBankEthiopiaModule-->TransactionsModule
-  CommercialBankEthiopiaModule-->UserModule
-  CommercialBankEthiopiaModule-->RedisModule
-  CommercialBankEthiopiaModule-->QueuesRegistryModule
   CommercialBankEthiopiaReconciliationModule-->RegistrationsModule
   RegistrationsModule-->UserModule
   RegistrationsModule-->LookupModule
@@ -101,21 +97,10 @@ graph LR
   MetricsModule-->PaymentsModule
   PaymentsModule-->UserModule
   PaymentsModule-->ActionsModule
-  PaymentsModule-->IntersolveVoucherModule
-  PaymentsModule-->IntersolveVisaModule
   PaymentsModule-->TransactionsModule
-  PaymentsModule-->SafaricomModule
-  SafaricomModule-->RedisModule
-  SafaricomModule-->QueuesRegistryModule
-  PaymentsModule-->AirtelModule
-  AirtelModule-->RedisModule
-  AirtelModule-->QueuesRegistryModule
-  PaymentsModule-->NedbankModule
-  PaymentsModule-->OnafriqModule
   PaymentsModule-->ExcelModule
   ExcelModule-->TransactionsModule
   ExcelModule-->RegistrationsModule
-  PaymentsModule-->CommercialBankEthiopiaModule
   PaymentsModule-->RegistrationsModule
   PaymentsModule-->ProgramModule
   PaymentsModule-->RegistrationUtilsModule
@@ -150,11 +135,18 @@ graph LR
   ActivitiesModule-->UserModule
   TransactionJobsModule-->RedisModule
   TransactionJobsModule-->IntersolveVisaModule
+  TransactionJobsModule-->IntersolveVoucherModule
   TransactionJobsModule-->SafaricomModule
+  SafaricomModule-->RedisModule
+  SafaricomModule-->QueuesRegistryModule
   TransactionJobsModule-->AirtelModule
+  AirtelModule-->RedisModule
+  AirtelModule-->QueuesRegistryModule
   TransactionJobsModule-->NedbankModule
   TransactionJobsModule-->ProgramFspConfigurationsModule
   TransactionJobsModule-->OnafriqModule
+  TransactionJobsModule-->CommercialBankEthiopiaModule
+  TransactionJobsModule-->ExcelModule
   TransactionJobsModule-->RegistrationsModule
   TransactionJobsModule-->ProgramModule
   TransactionJobsModule-->TransactionsModule
@@ -166,6 +158,7 @@ graph LR
   ExcelReconcilicationModule-->TransactionsModule
   ExcelReconcilicationModule-->ExcelModule
   ExcelReconcilicationModule-->RegistrationsModule
+  ExcelReconcilicationModule-->PaymentsModule
   SafaricomReconciliationModule-->SafaricomModule
   SafaricomReconciliationModule-->RedisModule
   SafaricomReconciliationModule-->TransactionsModule
