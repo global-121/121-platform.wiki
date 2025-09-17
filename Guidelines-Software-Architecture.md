@@ -161,3 +161,11 @@ A Financial Service Provider (Fsp) is an external organization or system integra
 You can use [exceptions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling#exception_handling_statements) in the 121 Platform for control flow. In the backend (121 service) they can also be used to hook into NestJS which translates them into standards compliant HTTP exceptions. To do this you should use the NestJS-builtin [HTTPException](https://docs.nestjs.com/exception-filters#built-in-http-exceptions). You may also use one of its baseclasses but we generally stick to the base `HTTPException`.
 
 The first argument you pass to `HTTPException` should be a string describing the error. Currently in the codebase we also sometimes pass in an array of error strings and even objects. You should only do that if you have a very good reason _not_ to just pass a single string.
+
+## L. Snapshot Testing
+
+- Use snapshots only when explicit assertions are impractical (e.g. long error messages), default to not using them.
+- When deciding to use a snapshot, weigh the trade-off between the effort of building a precise assertion for the data structure, and the value of having the object constructed dynamically.
+- Keep snapshots small and focused; avoid large, hard-to-review snapshots by asserting only what matters. For example, if an array contains repeated objects, snapshot just one representative item instead of the whole array, and add a separate length assertion if the total number of items is relevant.
+- Make snapshots deterministic, masking dynamic values (e.g. `.toMatchSnapshot({ created: expect.any(String) })`).  
+- When a snapshot fails, review the diff—don’t just re-record.  
