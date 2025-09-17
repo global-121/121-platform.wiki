@@ -163,9 +163,8 @@ You can use [exceptions](https://developer.mozilla.org/en-US/docs/Web/JavaScript
 The first argument you pass to `HTTPException` should be a string describing the error. Currently in the codebase we also sometimes pass in an array of error strings and even objects. You should only do that if you have a very good reason _not_ to just pass a single string.
 
 ### L. Snapshot Testing
-
-- Use snapshots only when explicit assertions are impractical (e.g. long error messages), default to not using them.
-- When deciding to use a snapshot, weigh the trade-off between the effort of building a precise assertion for the data structure, and the value of having the object constructed dynamically.
-- Keep snapshots small and focused; avoid large, hard-to-review snapshots by asserting only what matters. For example, if an array contains repeated objects, snapshot just one representative item instead of the whole array, and add a separate length assertion if the total number of items is relevant.
-- Make snapshots deterministic, masking dynamic values (e.g. `.toMatchSnapshot({ created: expect.any(String) })`).  
-- When a snapshot fails, review the diff—don’t just re-record.  
+1. Use snapshots only when explicit assertions are impractical (e.g. long error messages), default to not using them.
+2. When deciding to use a snapshot, weigh the trade-off between the effort of building a precise assertion for the data structure, and the value of having the object constructed dynamically.
+3. Keep snapshots small and focused; avoid large, hard-to-review snapshots by asserting only what matters. For example, if an array contains repeated objects, snapshot just one representative item instead of the whole array, and add a separate length assertion if the total number of items is relevant.
+4. Make snapshots deterministic, masking dynamic values (e.g. `.toMatchSnapshot({ created: expect.any(String) })`).  
+5. When a snapshot fails, review the diff—don’t just re-record.  
