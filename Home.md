@@ -44,7 +44,7 @@ This Wiki gives more background information on a range of topics that cannot be 
 
 ## Development guides
 - [[Git rebase]]
-- [TODO comments in code](TODO-comments-in-code.md)
+- [[TODO comments in code]]
 
 ## CVA‐IM support
 - [[Objective]]
