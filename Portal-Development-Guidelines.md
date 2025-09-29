@@ -57,6 +57,7 @@ Items with the 🤖 emoji happen automatically when using `ng generate component
 - 🤖 All components must be standalone
 - 🤖 All components must use the "OnPush" change detection strategy, to support [zoneless change detection](https://angular.dev/guide/experimental/zoneless)
 - 🤖 Do not create a (S)CSS file per component
+- Pages should **not** have helper files.
 
 ### General component guidelines
 
