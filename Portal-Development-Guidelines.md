@@ -1,3 +1,5 @@
+# Portal Development Guidelines
+
 All of the below are merely guidelines. If you are in doubt about something, ask :)
 
 ## File & folder structure
@@ -11,37 +13,41 @@ app
 │       ├── component-name.component.html
 │       ├── component-name.component.spec.ts
 │       └── component-name.component.ts
-├── directives
-│   ├── directive-name.directive.spec.ts
-│   └── directive-name.directive.ts
-├── models
-│   ├── model-name.api.model.ts
-│   └── model-name.model.ts
-├── pages/
-│   └── page-name/
-│       ├── components/
-|       |   └── page-specific-component/
-|       |       ├── ...
-│       ├── page-name.component.html
-│       └── page-name.component.ts
+├── domains
+│   └── domain-name
+│       ├── domain-name.api.service.ts
+│       ├── domain-name.helpers.ts
+│       └── domain-name.model.ts
+├── guards
+│   └── guard-name.guard.ts
+├── pages
+│   └── page-name
+│       ├── components
+│       │   └── page-specific-component
+│       │       ├── ...
+│       ├── page-name.page.html
+│       └── page-name.page.ts
+├── pipes
+│   ├── pipe-name.pipe.spec.ts
+│   └── pipe-name.pipe.ts
 └── services
     ├── service-name.service.spec.ts
     └── service-name.service.ts
 ```
 
 - No new top-level (ie. direct descendants of `app`) folders should be added.
-- Domain-specific folders should be inside `app/pages`
-- The `models` folder should only contain the representation of entities that come from the backend
-- A domain-specific folder (such as `app/pages/payment`) or a top-level component folder (such as `app/components/data-table`) can replicate app's top-level folder structure. For example, we could have a `components` and `directives` folder within `app/pages/payments`.
+- Page-specific folders should be inside `app/pages`
+- The `models` files should be the only ones containing the representation of entities that come from the backend
+- A page-specific folder (such as `app/pages/payment`) or a top-level component folder (such as `app/components/data-table`) can replicate app's top-level folder structure. For example, we could have a `components` and `services` folder within `app/pages/payments`.
 
-#### When creating a new component/enum/directive, where do I put it?
+### When creating a new component/enum/directive, where do I put it?
 
-By default, create it close to where it would be used. (ie. create a component that is specific to `payments` within the `payments` domain). 
+By default, create it close to where it would be used. (ie. create a component that is specific to the `payments` page within the `payments` page folder).
 
 Only move it to the equivalent top-level folder when
-- It will inevitably be used by more than one domain (eg. a design atom like `Button`)
-- It becomes used by more than one domain
 
+- It will inevitably be used by more than one domain (eg. a design atom like `Button`)
+- It becomes used by more than one page/domain
 
 ### Naming Consistency Between Frontend and Backend
 
@@ -81,4 +87,3 @@ Items with the 🤖 emoji happen automatically when using `ng generate component
 - Make sure to use "`*-start`/`*-end`" instead of "`*-left`/`*-right`" in positioning/margin properties/classes
   - This increases support for RTL in the future
   - eg. `ms-0 ps-0` instead of `ml-0 pl-0`
-
