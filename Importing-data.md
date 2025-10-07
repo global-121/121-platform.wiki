@@ -1,7 +1,7 @@
 This page contains a description of how to use the import data functionality of the 121 Portal.
 
 ## Import People Affected
-With the Import People Affected functionality you can import a "pre-targeted" list of People Affected whom you want to invite for registration via the 121 Platform. When selecting the Import People Affected function, you can download a template of the Comma Separated Values (CSV) file you need to create with your data. The data to import contains at least the phone number of each Person Affected and the preferred language, as to be able to send them a notification.
+With the Import People Affected functionality you can import a "pre-targeted" list of People Affected whom you want to invite for registration via the 121 Platform. When selecting the Import People Affected function, you can download a template of the Comma Separated Values (CSV) file you need to create with your data. The data to import contains at least the phone number of each Person Affected and the preferred language, as to be able to send them a notification. If a template message with key 'new' is available, each Person Affected will receive that message once they are imported. 
 
 Depending on the program configuration the CSV file to import can also contain the payment amount multiplier, the maximum number of payments and custom attributes. Open the downloaded template to see which columns can be filled.
 
