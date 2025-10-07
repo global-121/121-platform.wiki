@@ -76,7 +76,45 @@ Items with the 🤖 emoji happen automatically when using `ng generate component
   - ie. prefer `@if` and `@for` over `NgIf` and `NgFor`
 - Do not abstract by default
   - ie. only pull out a component into a separate file when you are certain it will be re-used, or when you are trying to re-use it in a different component
-- Inline templates (rather than a separate HTML file) can be used for templates no longer than 10 lines
+- Inline templates (rather than a separate HTML file) can be used, but they have a maximum length enforced by eslint. In other words, use them only for "small" components.
+
+### Using signals
+
+We use different kinds of signals to add interactivity to our components. Below is an overview of what you will typically find, and when we tend to use each kind of signal.
+
+Before reading this section, it is recommended that you read the [angular guide on signals](https://angular.dev/guide/signals).
+
+#### `signal`
+
+A signal in it's most basic form. This is used when a component needs to store information that, when updated, should trigger a change detection elsewhere in the component.
+
+#### `input`
+
+This is used to pass information from parent to child component. The child component can only read the value, and never set it.
+
+#### `model`
+
+This is used when we want to pass information from parent to child component, but we also want to give the child component the ability to update the value.
+
+#### `computed`
+
+This is used when we want to create a signal that is the result of a calculation on one or more signals. It is a special read-only signal, that will automatically update it's value whenever one of the signals it relies on is updated.
+
+#### `effect`
+
+This is used to trigger "side effects" (eg. event tracking, or adding query parameters to the URL). Similarly to `computed`, it will fire whenever one of the signals it relies on is updated.
+
+#### `viewChild` / `viewChildren`
+
+This is used to access a child of the component defined in the template of the component itself. It is defines in the component via a hashtag symbol.
+
+#### `contentChild` / `contentChildren`
+
+This is used to access a child of the component defined by the parent component.
+
+#### `injectQuery`
+
+This is used to get data from an API endpoint (typically the 121-service). This function returns an object containing several signals, such as `data()`, `isPending()`, `failureReason()` etc.
 
 ## Styling
 
