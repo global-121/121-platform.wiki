@@ -37,7 +37,7 @@ app
 
 - No new top-level (ie. direct descendants of `app`) folders should be added.
 - Page-specific folders should be inside `app/pages`
-- The `models` files should be the only ones containing the representation of entities that come from the backend
+- The `.model.ts` files should be the only ones containing the representation of entities that come from the backend
 - A page-specific folder (such as `app/pages/payment`) or a top-level component folder (such as `app/components/data-table`) can replicate app's top-level folder structure. For example, we could have a `components` and `services` folder within `app/pages/payments`.
 
 ### When creating a new component/enum/directive, where do I put it?
@@ -48,6 +48,8 @@ Only move it to the equivalent top-level folder when
 
 - It will inevitably be used by more than one domain (eg. a design atom like `Button`)
 - It becomes used by more than one page/domain
+
+In other words, do not abstract by default.
 
 ### Naming Consistency Between Frontend and Backend
 
@@ -76,14 +78,70 @@ Items with the 🤖 emoji happen automatically when using `ng generate component
   - ie. only pull out a component into a separate file when you are certain it will be re-used, or when you are trying to re-use it in a different component
 - Inline templates (rather than a separate HTML file) can be used for templates no longer than 10 lines
 
-### Styling
+## Styling
 
 - Use [Tailwind](https://tailwindcss.com) utility classes instead of (S)CSS-files-per-component
   - Follow the Tailwind recommendations for [reusing styles](https://tailwindcss.com/docs/reusing-styles)
-- Add rules to `styles.scss` whenever it impacts PrimeNG-components that are (potentially) used in several places
-  - You can see some examples in [`styles.scss`](https://github.com/global-121/121-platform/blob/main/interfaces/Portalicious/src/styles.scss#L75)
-  - With very few exceptions, everything else should be taken care of with Tailwind-classes directly in the relevant components
 - Keep (any) custom CSS (even with Tailwind) to a minimum
 - Make sure to use "`*-start`/`*-end`" instead of "`*-left`/`*-right`" in positioning/margin properties/classes
   - This increases support for RTL in the future
   - eg. `ms-0 ps-0` instead of `ml-0 pl-0`
+
+### Theming
+
+Theming is done in multiple places:
+
+#### `tailwind.config.ts`
+  
+This is our first point of entry, and the source of truth for design tokens (eg. colors). All other files import from this and use this as a reference.
+
+#### `app.theme.ts`
+
+Thie file defines the theme used by primeng. This imports tokens from `tailwind.config.ts`, and uses them to customise primeng components and general theming.
+
+#### `styles.css`
+
+This file does the remaining general styling. We do a few things here:
+
+- Define some tailwind helpers that cannot be defines in tailwind v4 (mostly typography helpers such as `txt-system-s`)
+- Define some sensible defaults for selectors such as `h1`, `p`, `a`, etc.
+- Override some primeng styles that cannot be tweaked via the `app.theme.ts` file
+
+Changes and additions to this css file should be kept to a minimum, because more difficult to maintain (especially with major primeng / tailwind upgrades) and preferably applied via the two other files wherever possible.
+
+## Interacting with the 121-service
+
+### API Service Files
+
+All API calls to the 121-service should go through an `.api.service.ts` file. These files typically export three kinds of functions:
+
+1. Functions that return `queryOptions`
+    - These are to be used in conjuction with `injectQuery` in components, to `GET` data
+    - These are typically prefixed with the verb `get`
+2. Functions that return a direct call to `httpWrapperService.perform121ServiceRequest`
+    - These are to be used in conjuction with `injectMutation` in components, to perform `POST`/`PATCH`/`PUT`/`DELETE` operations
+    - There are typically prefixed with the verb `create`/`edit`/`delete` etc.
+3. An `invalidateCache` function
+    - This is typically used in the `success` callback of mutations, to invalidate cache after performing an action in the backend
+
+### Using types exported from the 121-service
+
+Enums can be imported and used directly throughout the codebase.
+
+DTOs should be used in conjunction with the `Dto` TS wrapper type, and should only be imported in the `domains` folders. The `model.ts` files in these folders should then expose the FE-specific types to the rest of the application.
+
+### Localising Backend Enums
+
+Whenever we need a "localisation" mapping for backend enums, we create this in a domain helper file, using CAPITAL_CASING to indicate that this is a constant.
+
+For examnple:
+
+```ts
+export const TRANSACTION_STATUS_LABELS: Record<TransactionStatusEnum, string> =
+  {
+    [TransactionStatusEnum.waiting]: $localize`:@@transaction-status-waiting:Pending`,
+    [TransactionStatusEnum.error]: $localize`:@@transaction-status-error:Failed`,
+    [TransactionStatusEnum.success]: $localize`:@@transaction-status-success:Successful`,
+  };
+
+```
