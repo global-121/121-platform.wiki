@@ -15,6 +15,11 @@ Currently only supports the configuration of the following properties:
 
 ## Creating a Program
 
+### Minimal configuration
+1. A program can be created by just providing `titlePortal` and `currency`.
+2. Using this configuration, a program will be created with one `programRegistrationAttribute` named "fullName" configured as `fullnameNamingConvention`.
+3. From there, you can edit the program with further configurations.
+
 ### Main configurations
 
 1. Program includes validation: can have value true or false, configuring if the Validation functionality is enabled for this Program. If enabled, then the tab in the Portal "Registration" becomes "Registration and Validation", and People Affected can get the status Validated.
