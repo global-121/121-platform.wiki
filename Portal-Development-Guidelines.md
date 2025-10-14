@@ -78,6 +78,51 @@ Items with the 🤖 emoji happen automatically when using `ng generate component
   - ie. only pull out a component into a separate file when you are certain it will be re-used, or when you are trying to re-use it in a different component
 - Inline templates (rather than a separate HTML file) can be used, but they have a maximum length enforced by eslint. In other words, use them only for "small" components.
 
+### Splitting components: when and why
+
+Use child components to improve readability, reusability, testability, and performance. Do not abstract by default; prefer incremental extraction when the need is clear.
+
+It is difficult to give clear guidelines that will always make this an easy decision. Below is an attempt to do so, but **the general guideline is to avoid splitting up large components by default, and to do so only when there is a good reason.**
+
+#### Recommended reasons to split
+
+1. **Reuse Within the Same Page**
+
+    When the same UI block appears multiple times within a page with minor variations, extract it into a child component with parameters.
+
+1. **Potential Cross-Page Reuse**
+
+    When a UI element (status pill, filters panel, data table toolbar) is likely to be reused in other pages. Keep it close to initial usage, then move to app/components when actually reused elsewhere.
+
+1. **Template/Logic Size and Complexity**
+
+    When the template exceeds approximately 150 lines, contains deep nesting, or the component has many UI-only conditional branches. Split along visual or functional sections.
+
+1. **Signals and Effects Complexity**
+
+    When too many signals or effects become tightly coupled in a single file. Split to isolate stateful parts from presentational parts.
+
+#### Reasons to avoid splitting
+
+1. One-time use, small UI
+
+    Short, simple, page-specific markup with minimal logic. Keep inline in the page component.
+
+1. Premature abstraction
+
+    Only split when either reuse or complexity is evident. Do not introduce indirection “just in case”.
+
+1. Leaky interfaces
+
+    If a child needs multiple services from the parent or many tightly coupled inputs/outputs to function, leave it in the parent component rather than trying to abstract at all costs.
+
+#### Decision checklist
+
+- Is there more than one high-level concern? If yes, split by concern, if doing so doesn't introduce architectural complexity.
+- Is the template over ~150 lines or deeply nested? If yes, split into visual sections.
+- Is a UI pattern used 2+ times? If yes, extract a child component.
+- Will this block likely be reused on another page soon? If yes, extract but keep it close to current page first.
+
 ### Using signals
 
 We use different kinds of signals to add interactivity to our components. Below is an overview of what you will typically find, and when we tend to use each kind of signal.
