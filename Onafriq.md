@@ -6,30 +6,6 @@ This page contains information about configuring the Onafriq FSP integration in 
 
 For the Onafriq FSP integration to work for any program, some settings need to be configured via environment variables:
 
-### Corporate code
-
-```plaintext
-ONAFRIQ_CORPORATE_CODE
-```
-
-The value is the corporate code provided by Onafriq.
-
-### Password
-
-```plaintext
-ONAFRIQ_PASSWORD
-```
-
-The value is the password provided by Onafriq.
-
-### Unique key
-
-```plaintext
-ONAFRIQ_UNIQUE_KEY
-```
-
-The value is a unique key provided by Onafriq.
-
 ### API url
 
 ```plaintext
@@ -61,11 +37,22 @@ Sender account details ONAFRIQ_SENDER_{MSISDN/NAME/SURNAME/DOB/DOCUMENT_ID/DOCUM
 
 Sftp credentials ONAFRIQ_SFTP_{HOST/PORT/USERNAME/PASSPHRASE} are needed for sending the daily reconciliation report to Onafriq. Additionally, you need a private key file.
 
+## Program FSP Configuration
+
+When adding Onafriq as an FSP to a program, the following configuration properties must be set.
+- `corporateCodeOnafriq` - This differs per used wallets. Multiple programs can use the same wallet.
+- `passwordOnafriq` - This is currently the same across all wallets, but this may change in the future.
+- `uniqueKeyOnafriq` - This is currently the same across all wallets, but this may change in the future.
+
 ## Subscribe to webhook
 
-To be able to receive transaction status updates via callback, you have to configure the callback url once for every new environment (or again, when 121's callback URL would change for any reason. The 121 dev team will inform you of this.)
+To be able to receive transaction status updates via callback, you have to configure the callback-URL once for every new Onafriq wallet/corporateCodeOnafriq (or again for all wallets, when 121's callback URL would change for any reason. The 121 dev team will inform you of this.) 
 
-You can configure the callback URL simply by calling the `POST /api/fsps/onafriq/webhook/subscribe` endpoint. The right URL does not need to be passed, but is constructed from code. 
+As typically every program uses a new wallet, this functionality works per program. Although technically - if a new program uses an existing wallet - this is not needed.
+
+You can configure the callback URL by calling the `POST /api/fsps/onafriq/webhook/subscribe/programs/:programId` endpoint. The right callback-URL does not need to be passed, but is constructed from code.
+
+**IMPORTANT**: This step should not be forgotten, as forgetting it will not lead transaction requests to be blocked right away. Instead, simply no callback will come in, which is not informative.
 
 **IMPORTANT**: There is a delay for the `callbackUrl` to be effectively updated. Even though the available GET /webhook/{ONAFRIQ_CORPORATE_CODE} immediately returns the updated `callbackUrl`, in practice callbacks related to transactions created after the webhook update are still sent to the old `callbackUrl` for some time. This delay is around 30 minutes according to Onafriq, but to be on the safe side it is good to take at least 2 hours.
 
