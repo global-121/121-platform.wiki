@@ -77,12 +77,14 @@ graph LR
   OnafriqReconciliationModule-->OnafriqModule
   OnafriqModule-->RedisModule
   OnafriqModule-->QueuesRegistryModule
+  OnafriqModule-->ProgramFspConfigurationsModule
   OnafriqReconciliationModule-->RedisModule
   OnafriqReconciliationModule-->TransactionsModule
   OnafriqReconciliationModule-->QueuesRegistryModule
+  OnafriqReconciliationModule-->ProgramFspConfigurationsModule
+  OnafriqReconciliationModule-->ProgramModule
   CronjobModule-->ExchangeRatesModule
   ExchangeRatesModule-->UserModule
-  OrganizationModule-->UserModule
   MessageModule-->WhatsappModule
   WhatsappModule-->ImageCodeModule
   WhatsappModule-->UserModule
