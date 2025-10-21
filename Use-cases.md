@@ -46,7 +46,7 @@ This page contains documentation for a selection of Use Cases of an [[Elementary
 [[/images/use-case-process-onafriq-callback-job.drawio.png]]
 
 ## Use case: Process Commercial Bank of Ethiopia Transaction Job
-[[/images/use-case-send-payment-instructions-commercial-bank-of-ethiopia.drawio.png]]
+[[/images/use-case-process-commercial-bank-ethiopia-transaction-job.drawio.png]]
 
 ## Use case: Process Nedbank Transaction Job
 
