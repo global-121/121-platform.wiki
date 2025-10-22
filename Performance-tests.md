@@ -32,7 +32,15 @@ node generator.js \
 ```
 
 ## K6 load testing tool
+> [!NOTE]
+> K6 tests have been reduced to a single test that requires its own isolated environment.
+> Full load tests have been removed entirely, along with their associated workflow.
+
 You can execute or add new automated performance/load tests using k6 tool. Documentation and repository you can find here: https://github.com/global-121/121-platform/tree/main/k6
+
+## Jest Performance Test Suite
+
+You can execute or add new performance tests using the Jest framework. Jest is widely used for integration API tests, but with a few extra tweaks it can serve perfectly as a load testing tool. The suite for performance tests is located under `121-platform/services/121-service/test/performance`
 
 ## Performing the tests
 You should use a **_production_** build to test the performance. The backend does not have a (separate) build optimized for production, it just has one, so you can just run it as normal when running performance tests against it.
