@@ -60,6 +60,11 @@ This page contains documentation for a selection of Use Cases of an [[Elementary
 
 [[/images/use-case-create-new-transaction-and-update-related-entities.drawio.png]]
 
+## Use case: Process Excel Reconciliation
+
+[[/images/use-case-process-excel-reconciliation.png]]
+
+
 ## Use case: Send message to PA
 
 [[/images/use-case-send-message-to-pa.drawio.png]]
