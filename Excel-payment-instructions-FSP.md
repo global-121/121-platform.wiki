@@ -69,6 +69,7 @@ This manual generic FSP can be used when no API-FSP integration is available for
 - The import-file
   - must be of CSV-format.
   - The file must contain a column `status`, which is failed with values `success` or `error`. If no such column, or other values, an error will be thrown.
+  - For status `error` it is possible to enter an error message. Use a column named `errorMessage` for this purpose. The message will show as fail reason in the payment overview.
   - Maximum 10k records per upload are allowed. If there are more registrations included in a payment, the file must be split up and uploaded separately.
 - Edge cases
   - If the file contains multiple records with the same value for `columnToMatch` then the later record will simply overwrite the earlier.
