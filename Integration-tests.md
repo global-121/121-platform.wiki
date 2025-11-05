@@ -1,3 +1,12 @@
+> [!NOTE]
+> **Why not run all tests outside Docker?**
+> 
+> With the exception of `retryFailedJobsOnStartupDuringQueueProcessing`, all integration tests run within the Docker container on CI. You might wonder why we don't run all tests outside Docker in production mode for consistency.
+> 
+> The reason: our coverage collection workflow depends on tests running inside the Docker container where the instrumented code lives. The `lcov report from 121-service` generation step requires this setup. Moving all tests outside Docker would require significant restructuring of the coverage collection process.
+> 
+> The restart test is the only exception because it has a unique requirement—it must remain active while the service restarts, which is impossible if running inside the container.
+
 ## What are Integration tests?
 
 Integration tests are a type of software testing that evaluates how multiple software components work together in an application or system. They test the interactions between different parts(modules, components, services) to ensure that they function correctly and produce the expected results.
