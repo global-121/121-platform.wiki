@@ -21,7 +21,29 @@ The test files can be found in the `/test` folder of the 121-service. You can ma
 All configuration/set-up to run the integration-tests is contained in the Docker-container of the 121-service.  
 So be sure to run all commands below within the shell of the Docker-container, or prefixed with `docker exec 121-service `
 
-- To run all integration tests once: `npm run test:e2e:all`
-- To watch for changes on all test-files: `npm run test:e2e:watch`
-- To run all tests in a specific file: (in this example it will run `update-pa.test.ts`): `npm run test:e2e:all 'update-pa'`
+- To run all integration tests once: `npm run test:integration:all`
+- To watch for changes on all test-files: `npm run test:integration:watch`
+- To run all tests in a specific file: (in this example it will run `update-pa.test.ts`): `npm run test:integration:all 'update-pa'`
 - Other options are in the Jest CLI docs: https://jestjs.io/docs/cli
+
+## Exception: Running `retryFailedJobsOnStartupDuringQueueProcessing.test.ts`
+
+This test requires a special setup because it must remain active while the 121-service restarts.
+
+### Requirements
+
+1. Run 121-service in production mode:
+```bash
+   npm run start:services:ci:production
+```
+
+2. Execute the test using:
+```bash
+   npm run test:integration:local
+```
+
+### Why this setup is needed
+
+- **Production mode** ensures that 121-service properly restarts during the test's 'reset' process
+- **Running outside Docker** (`npm run` instead of `docker exec 121-service`) keeps the test process active while the service restarts inside its container
+- **The `:local` variant** includes the `--env-file=../.env` flag, which imports environment variables that are not accessible from within the Docker container
