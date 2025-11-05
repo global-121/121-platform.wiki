@@ -10,7 +10,7 @@ API-tests can be used to ensure that the API works as expected and that they mee
 
 ## How to write Integration tests
 
-We use [Jest](https://jestjs.io/) to run our API tests; In it we also use, amongst other things, [SuperAgent[(https://ladjs.github.io/superagent/).
+We use [Jest](https://jestjs.io/) to run our API tests; In it we also use, amongst other things, [SuperAgent](https://ladjs.github.io/superagent/).
 
 The test files can be found in the `services/121-service/test` folder. You can make a new `*.test.ts` file to create a new test (in a relevant folder).  
 
