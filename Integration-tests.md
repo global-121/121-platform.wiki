@@ -1,7 +1,7 @@
 > [!NOTE]
 > **Why not run all tests outside Docker?**
 > 
-> With the exception of `retryFailedJobsOnStartupDuringQueueProcessing`, all integration tests run within the Docker container on CI. You might wonder why we don't run all tests outside Docker in production mode for consistency.
+> With the exception of `retry-failed-jobs-on-startup-during-queue-processing-test-ts`, all integration tests run within the Docker container on CI. You might wonder why we don't run all tests outside Docker in production mode for consistency.
 > 
 > The reason: our coverage collection workflow depends on tests running inside the Docker container where the instrumented code lives. The `lcov report from 121-service` generation step requires this setup. Moving all tests outside Docker would require significant restructuring of the coverage collection process.
 > 
@@ -35,7 +35,7 @@ So be sure to run all commands below within the shell of the Docker-container, o
 - To run all tests in a specific file: (in this example it will run `update-pa.test.ts`): `npm run test:integration:all 'update-pa'`
 - Other options are in the Jest CLI docs: <https://jestjs.io/docs/cli>
 
-## Exception: Running `retryFailedJobsOnStartupDuringQueueProcessing.test.ts`
+## Exception: Running `retry-failed-jobs-on-startup-during-queue-processing.test.ts`
 
 This test requires a special setup because it must remain active while the 121-service restarts.
 
