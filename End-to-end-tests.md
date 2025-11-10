@@ -11,3 +11,9 @@
 We can conceptually describe End-to-end tests using the Given-when-then pattern:
 
 <https://martinfowler.com/bliki/GivenWhenThen.html>
+
+## How we Set up E2E tests
+
+You can see more on how we decided to use E2E tests in our documentation:
+
+[E2E tests documentation](https://github.com/global-121/121-platform/tree/main/e2e)
