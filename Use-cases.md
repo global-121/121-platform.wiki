@@ -17,10 +17,6 @@ This page contains documentation for a selection of Use Cases of an [[Elementary
 
 [[/images/use-case-claim-digital-voucher-intersolve.drawio.png]]
 
-## Use case: Do a Payment Intersolve Visa
-
-[[/images/use-case-do-payment-intersolve-visa.drawio.png]]
-
 ## Use case: Process Intersolve Visa Transaction Job
 
 [[/images/use-case-process-intersolve-visa-transaction-job.drawio.png]]
@@ -56,9 +52,9 @@ This page contains documentation for a selection of Use Cases of an [[Elementary
 
 [[/images/use-case-process-airtel-transaction-job.drawio.png]]
 
-## Create new Transaction and update related entities
+## Save Transaction progress and update payment count & registration status
 
-[[/images/use-case-create-new-transaction-and-update-related-entities.drawio.png]]
+[[/images/use-case-save-transaction-progress-and-update-related-data.drawio.png]]
 
 ## Use case: Process Excel Reconciliation
 
