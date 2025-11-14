@@ -129,7 +129,7 @@ This is implemented by giving the option to set a "payment amount multiplier" fo
 
 ## Non-functional Requirements
 
-*1. Code and documentation must be available with open source license during or after the project ends*
+*1. Code and documentation must be available with open source license during or after the program ends*
 
 
 ## Regulatory Requirements
