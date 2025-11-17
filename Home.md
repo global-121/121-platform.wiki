@@ -14,7 +14,7 @@ This Wiki gives more background information on a range of topics that cannot be 
 - [[Translation process]]
 
 ## Authentication and authorization
-- [Roles and Permissions page in 121 Platform User Manual](https://manual.121.global/users/description-roles/)
+- [Roles and Permissions page in 121 Platform User Manual](https://manual.121.global/en/users/description-roles/)
 - [[Organization admin access]]
 - [[Registration scope]]
 - [[Single Sign-On]]
