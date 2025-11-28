@@ -164,7 +164,8 @@ The first argument you pass to `HTTPException` should be a string describing the
 
 ### L. Snapshot Testing
 1. Use snapshots only when explicit assertions are impractical (e.g. long error messages), default to not using them.
-2. When deciding to use a snapshot, weigh the trade-off between the effort of building a precise assertion for the data structure, and the value of having the object constructed dynamically.
-3. Keep snapshots small and focused; avoid large, hard-to-review snapshots by asserting only what matters. For example, if an array contains repeated objects, snapshot just one representative item instead of the whole array, and add a separate length assertion if the total number of items is relevant.
-4. Make snapshots deterministic, masking dynamic values (e.g. `.toMatchSnapshot({ created: expect.any(String) })`).  
-5. When a snapshot fails, review the diff—don’t just re-record.  
+2. If using a snapshot, then inline snapshots (`.toMatchInlineSnapshot()` or `toThrowErrorMatchingInlineSnapshot()`) are preferred, as the result is far less hidden. Obviously, there is a limit too how large an inline snapshot should get. But if it's too large for an inline-snapshot, it's very probably also too large for a snapshot at all.  
+3. When deciding to use a snapshot, weigh the trade-off between the effort of building a precise assertion for the data structure, and the value of having the object constructed dynamically.
+4. Keep snapshots small and focused; avoid large, hard-to-review snapshots by asserting only what matters. For example, if an array contains repeated objects, snapshot just one representative item instead of the whole array, and add a separate length assertion if the total number of items is relevant.
+5. Make snapshots deterministic, masking dynamic values (e.g. `.toMatchSnapshot({ created: expect.any(String) })`).  
+6. When a snapshot fails, review the diff—don’t just re-record.  
