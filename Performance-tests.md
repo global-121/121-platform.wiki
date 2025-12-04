@@ -35,6 +35,53 @@ node generator.js \
 
 You can execute or add new performance tests using the Jest framework. Jest is widely used for integration API tests, but with a few extra tweaks it can serve perfectly as a load testing tool. The suite for performance tests is located under `121-platform/services/121-service/test/performance`
 
+## Performance Tests
+
+This directory contains performance tests for the 121-service that are automatically executed in CI via a scheduled cronjob. Tests are distributed across 3 shards to enable parallel execution and optimize CI runtime.
+
+### Adding New Performance Tests
+
+To add a new performance test:
+
+1. Create a new test file in the `/test/performance/` directory
+2. Add a shard constant at the top of your test file:
+```typescript
+const PERFORMANCE_TEST_SHARD = 1; // Choose shard 1, 2, or 3
+void PERFORMANCE_TEST_SHARD; // Prevents "unused variable" warnings, used by CI for discovery
+```
+
+3. The test will be automatically discovered and included in the CI workflow
+
+### Automatic Discovery
+
+The GitHub Actions workflow automatically:
+
+- Scans all `*.test.ts` files in the `/test/performance/` directory
+- Searches for `PERFORMANCE_TEST_SHARD` constants using grep
+- Groups tests by their shard number (1, 2, or 3)
+- Generates a test matrix for parallel execution across exactly 3 shards
+- Runs tests in parallel, with each shard running independently
+
+This means you don't need to manually update the workflow file when adding new tests - just include the `PERFORMANCE_TEST_SHARD` constant in your test file and it will be automatically included in the CI runs.
+
+## Shard Selection Guidelines
+
+When choosing a shard number, consider the test's execution time and resource usage:
+
+- **Shard 1**: Fast tests non-resource intensive operations
+- **Shard 2**: Resource intensive tests
+- **Shard 3**: Long-running tests
+
+The system is limited to exactly 3 shards to balance parallelisation with CI resource usage. Choose the shard that best matches your test's performance profile to ensure optimal distribution across the available shards.
+
+## Current Test Distribution
+
+- **Shard 1**: 7 tests - Fast execution, minimal resource usage
+- **Shard 2**: 1 test - High resource requirements
+- **Shard 3**: 1 test - Long execution time
+
+> **Note**: As the test suite grows, monitor shard execution times and consider rebalancing tests to maintain roughly equal runtime across all shards and/or add more shards when needed.
+
 ## Performing the tests
 You should use a **_production_** build to test the performance. The backend does not have a (separate) build optimized for production, it just has one, so you can just run it as normal when running performance tests against it.
 When testing, throttle the internet connection to 'Fast 3G'. This way we can simulate a slow(er) connection.
