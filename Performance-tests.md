@@ -37,50 +37,45 @@ You can execute or add new performance tests using the Jest framework. Jest is w
 
 ## Performance Tests
 
-This directory contains performance tests for the 121-service that are automatically executed in CI via a scheduled cronjob. Tests are distributed across 3 shards to enable parallel execution and optimize CI runtime.
+This directory contains performance tests for the 121-service that are automatically executed in CI via a scheduled cronjob. Tests are distributed across 3 shards to enable parallel execution and optimise CI runtime.
+
+### Test Distribution Strategy
+
+The workflow uses a **predefined exclusion-based** approach:
+
+- **Shard 1**: All tests EXCEPT two specific long-running tests
+- **Shard 2**: `payment-100k-registration-intersolve-visa.test.ts` (long-running payment test)
+- **Shard 3**: `performance-during-payment.test.ts` (performance monitoring test)
 
 ### Adding New Performance Tests
 
 To add a new performance test:
 
 1. Create a new test file in the `/test/performance/` directory
-2. Add a shard constant at the top of your test file:
-```typescript
-const PERFORMANCE_TEST_SHARD = 1; // Choose shard 1, 2, or 3
-void PERFORMANCE_TEST_SHARD; // Prevents "unused variable" warnings, used by CI for discovery
-```
-
-3. The test will be automatically discovered and included in the CI workflow
+2. **By default, it will be automatically added to Shard 1**
+3. If your test is extremely long-running or resource-intensive, consider:
+   - Updating the workflow to move it to its own shard, OR
+   - Adding it to the exclusion list for Shard 1 and creating a dedicated shard
 
 ### Automatic Discovery
 
 The GitHub Actions workflow automatically:
+- Scans all `*.test.ts` files in `/test/performance/` 
+- Assigns all tests to Shard 1 EXCEPT the two predefined long-running tests
+- Runs the two long-running tests in separate shards (2 and 3)
 
-- Scans all `*.test.ts` files in the `/test/performance/` directory
-- Searches for `PERFORMANCE_TEST_SHARD` constants using grep
-- Groups tests by their shard number (1, 2, or 3)
-- Generates a test matrix for parallel execution across exactly 3 shards
-- Runs tests in parallel, with each shard running independently
+### When to Modify the Workflow
 
-This means you don't need to manually update the workflow file when adding new tests - just include the `PERFORMANCE_TEST_SHARD` constant in your test file and it will be automatically included in the CI runs.
+You need to update the workflow file if:
+- Your new test is extremely resource-intensive and should run alone
+- Shard 1 becomes too crowded and needs rebalancing
+- You want to add a 4th shard for better distribution
 
-## Shard Selection Guidelines
+### Environment Variables
 
-When choosing a shard number, consider the test's execution time and resource usage:
-
-- **Shard 1**: Fast tests non-resource intensive operations
-- **Shard 2**: Resource intensive tests
-- **Shard 3**: Long-running tests
-
-The system is limited to exactly 3 shards to balance parallelisation with CI resource usage. Choose the shard that best matches your test's performance profile to ensure optimal distribution across the available shards.
-
-## Current Test Distribution
-
-- **Shard 1**: 7 tests - Fast execution, minimal resource usage
-- **Shard 2**: 1 test - High resource requirements
-- **Shard 3**: 1 test - Long execution time
-
-> **Note**: As the test suite grows, monitor shard execution times and consider rebalancing tests to maintain roughly equal runtime across all shards and/or add more shards when needed.
+All performance tests automatically receive:
+- `HIGH_DATA_VOLUME=true` - Use high data volumes for realistic performance testing
+- `CI=true` - Indicates running in CI environment
 
 ## Performing the tests
 You should use a **_production_** build to test the performance. The backend does not have a (separate) build optimized for production, it just has one, so you can just run it as normal when running performance tests against it.
