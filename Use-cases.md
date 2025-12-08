@@ -44,6 +44,9 @@ This page contains documentation for a selection of Use Cases of an [[Elementary
 ## Use case: Process Commercial Bank of Ethiopia Transaction Job
 [[/images/use-case-process-commercial-bank-ethiopia-transaction-job.drawio.png]]
 
+## Use case: Process Cooperative Bank of Oromia Job
+[[/images/uuse-case-process-cooperative-bank-of-oromia-transaction-job.drawio.png]]
+
 ## Use case: Process Nedbank Transaction Job
 
 [[/images/use-case-process-nedbank-transaction-job.drawio.png]]
