@@ -91,11 +91,11 @@ This is a diagram that models the third party integrations that are made in the 
     - ?filter.referenceId=$in:{referenceIds}&dryRun=false
 - [121 Mass download paper vouchers](https://crm.510.global/#Instance/view/68de77f9c32e74e74)
   - POST /api/users/login
-  - GET /api/programs/{programId}/fsps/intersolve-voucher/vouchers
+  - GET /api/programs/{programId}/fsps/intersolve-voucher/voucher-paper
     - ?referenceId={referenceId}&paymentId={paymentId}
   - GET /api/programs/{programId}/payments
-  - GET api/programs/{programId}/registrations
-    - ?limit=1000000&filter.programFspConfigurationName=$eq:Intersolve-voucher-paper&filter.successPayment=$eq:{paymentId}
+  - GET /api/programs/{programId}/payments/{paymentId}/transactions
+    - ?limit=1000000&filter.status=$ilike:success&filter.fspName=$ilike:paper
 
 ## NLRC Dashboards
 - [OCW Data Integrity Dashboard](https://crm.510.global/#Instance/view/68de348f831daf117)
