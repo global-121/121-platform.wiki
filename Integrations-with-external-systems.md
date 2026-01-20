@@ -46,6 +46,12 @@ This is a diagram that models the third party integrations that are made in the 
   - GET /api/notifications/{programId}/message-templates
   - POST /api/notifications/{programId}/message-templates
   - PATCH api/notifications/{programId}/message-templates/{type}/{language}
+- [121 Calculate Indicators](https://crm.510.global/#Instance/view/696f4202ab46d9b79)
+  - POST /api/users/login
+  - GET /api/programs/{programId}/metrics/export-list/registrations
+    - ?filter.created=$gt:{dateFrom}T00:00:00.000Z&filter.created=$lt:{dateTo}T00:00:00.000Z
+  - GET /api/programs/{programId}/transactions
+    - ?fromDate={dateFrom}T00:00:00.000Z&toDate={dateTo}T00:00:00.00
 - [121 Default Dashboard](https://crm.510.global/#Instance/view/68de35a9d96996728)
   - POST /api/users/login
   - GET /api/programs/{programId}
