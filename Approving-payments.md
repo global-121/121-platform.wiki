@@ -3,7 +3,7 @@
 ## Payment phases and "segregation of duties"
 Progressing a payment happens through multiple actions:
 1. Create payment
-2. Approver payment (potentially multiple)
+2. Approve payment (potentially multiple)
 3. Start payment
 
 The permissions to take these actions can and should be split across different users, according to the principle of "segregation of duties". 
