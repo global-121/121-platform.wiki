@@ -1,12 +1,15 @@
 # Approving payments
 
-## Payment phases
+## Payment phases and "segregation of duties"
 Progressing a payment happens through multiple actions:
 1. Create payment
 2. Approver payment (potentially multiple)
 3. Start payment
 
-The permissions to take these actions can and should be split across different users, according to the principle of "segregation of duties". This is not technically enforced however. Configuration can be such that one user can do all actions. In fact, upon initial deploy of this feature, all existing users with the `payment.start` permission (for a program) have been automatically configured as approver for that program (through data migration). This enabled a soft-launch, where initially anyone that could start a payment, can (and has to) approve the payment. It is expected however, that configuration will be changed to split these responsibilities. 
+The permissions to take these actions can and should be split across different users, according to the principle of "segregation of duties". 
+- This is not technically enforced however. Configuration can be such that one user can do all actions. 
+- In fact, upon initial deploy of this feature, all existing users with the `payment.start` permission (for a program) have been automatically configured as approver for that program (through data migration). This enabled a soft-launch, where initially anyone that could start a payment, can (and has to) approve the payment. 
+- It is expected however, that configuration will be changed to split these responsibilities. 
 
 ## Configuring approvers
 - Approvers are configured separate from the normal permission-system of 121. 
