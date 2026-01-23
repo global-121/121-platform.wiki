@@ -37,6 +37,7 @@ This Wiki gives more background information on a range of topics that cannot be 
   - [[Excel Payment Instructions FSP]]
   - [[Nedbank]]
   - [[Onafriq]]
+- [[Approving payments]]
 
 ## Maintaining this documentation
 - [[How to update diagrams in this wiki]]
