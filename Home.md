@@ -1,4 +1,4 @@
-This Wiki gives more background information on a range of topics that cannot be deduced from code & interfaces alone. Topics - and intended audience - can vary from technical contributors, e.g. Software Architecture - to end-users themselves, e.g. understanding what can be configured in the 121-platform.
+This Wiki gives more background information on a range of topics that cannot be deduced from code & interfaces alone. Topics - and intended audience - can vary from technical contributors, e.g. Software Architecture - to end-users themselves, e.g. understanding what can be configured in the 121 platform.
 
 ## Software Architecture
 - [[Software Architecture]]
