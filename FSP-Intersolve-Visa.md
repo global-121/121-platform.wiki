@@ -39,12 +39,66 @@ To configure brand code use the API call `POST api/programs/{programId}/fsp-conf
 To configure and transmit the funding token code from the 121 application to Intersolve Visa, you can configure it through the FSP configuration. We retrieve this code based on the specific program requirements and send it to Intersolve accordingly.
 
 ### How to configure funding token code by program
-To configure the funding token code use the API call `POST api/programs/{programId}/fsp-configurations/{name}/properties with following payload as body to configure it for specific program:
+To configure the funding token code use the API call `POST api/programs/{programId}/fsp-configurations/{name}/properties` with following payload as body to configure it for specific program:
 
-```
+```json
 {
   "name": "fundingTokenCode",
   "value": "6000000000000000001"
 }
 ```
+
+# Link physical debit cards on-site
+
+In addition to generating new debit cards (optionally distributed by mail), the 121 Platform also supports linking *pre-produced physical* Intersolve Visa debit cards to a registration on-site. This is useful for distributions where staff hand out cards directly during registration or at a distribution event.
+
+When you link a physical card, the 121 Platform:
+
+- Ensures the provided card (token) exists at Intersolve and is not already linked to another person
+- Creates the Visa customer and parent wallet (if they do not exist yet)
+- Links the physical card token to the registration’s parent wallet at Intersolve
+- Stores the linked card in the 121 database so it is visible/usable for subsequent payments and card actions
+
+## Prerequisites
+
+- The program must be configured for *on-site distribution* by setting the FSP configuration property `cardDistributionByMail` to `false`.
+  - If `cardDistributionByMail` is `true`, the on-site linking endpoint will return a 400.
+  - If `cardDistributionByMail` is `false` and no card is linked yet, payouts will fail (because the system expects a linked card to exist).
+  - Configure it via `POST api/programs/{programId}/fsp-configurations/{name}/properties`:
+
+    ```json
+    {
+      "name": "cardDistributionByMail",
+      "value": "false"
+    }
+    ```
+
+- `brandCode` must be configured for the program (see above).
+- The registration must have the required Intersolve Visa attributes (name, address, phone number), because these are used when creating/updating the Visa customer.
+- You need a valid physical card token code:
+  - Field name: `tokenCode`
+  - Format: 19 characters (digits)
+
+## API endpoint
+
+Use this endpoint to link a physical debit card to a registration:
+
+`POST api/programs/{programId}/registrations/{referenceId}/fsps/intersolve-visa/wallet/cards/on-site/link`
+
+Body:
+
+```json
+{
+  "tokenCode": "1111222233334444555"
+}
+```
+
+Required permission: `FspDebitCardCREATE`
+
+### Common failure cases
+
+- Card token does not exist at Intersolve: returns 404.
+- Card token is already linked (Intersolve reports it has a holder): returns 400.
+- `cardDistributionByMail` is enabled: returns 400.
+- Missing/invalid `brandCode`: returns 400.
 
