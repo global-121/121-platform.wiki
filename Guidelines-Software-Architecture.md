@@ -162,7 +162,47 @@ You can use [exceptions](https://developer.mozilla.org/en-US/docs/Web/JavaScript
 
 The first argument you pass to `HTTPException` should be a string describing the error. Currently in the codebase we also sometimes pass in an array of error strings and even objects. You should only do that if you have a very good reason _not_ to just pass a single string.
 
-### L. Snapshot Testing
+### L. Testing
+
+#### Arrange, Act, Assert blocks
+
+Each test should have clearly defined Arrange, Act, Assert steps. These should be delimited by single line comments like the examples below. This should make it more clear what is being tested vs what is setup for the test. It should also make it less natural to have a test assert something and then take another action + assert step.
+
+Examples
+
+```typescript
+it('should add', () => {
+  // Arrange
+  const number1 = 1;
+  const number2 = 2;
+
+  // Act
+  const sum = add(number1, number2);
+
+  // Assert
+  expect(sum).toEqual(3);
+});
+```
+
+When there's no arrange work: skip that comment.
+
+It can also make sense to combine the Act and Assert:
+```typescript
+it('should not throw when dividing by 0', () => {
+  // Arrange
+  const dividend = 1;
+  const divisor = 0;
+
+  // Act & Assert
+  expect(() => {
+    divide(dividend, divisor);
+  }).not.toThrow();
+});
+```
+
+
+#### Snapshot Testing
+
 1. Use snapshots only when explicit assertions are impractical (e.g. long error messages), default to not using them.
 2. If using a snapshot, then inline snapshots (`.toMatchInlineSnapshot()` or `toThrowErrorMatchingInlineSnapshot()`) are preferred, as the result is far less hidden. Obviously, there is a limit too how large an inline snapshot should get. But if it's too large for an inline-snapshot, it's very probably also too large for a snapshot at all.  
 3. When deciding to use a snapshot, weigh the trade-off between the effort of building a precise assertion for the data structure, and the value of having the object constructed dynamically.
