@@ -21,6 +21,10 @@ This page contains documentation for a selection of Use Cases of an [[Elementary
 
 [[/images/use-case-process-intersolve-visa-transaction-job.drawio.png]]
 
+## Use case: Link card on site Intersolve Visa
+
+[[/images/use-case-intersolve-visa-link-card-on-site.drawio.png]]
+
 ## Use case: Replace card (by mail/on site) Intersolve Visa
 
 [[/images/use-case-intersolve-visa-replace-card.drawio.png]]
