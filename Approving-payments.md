@@ -1,42 +1,77 @@
 # Approving payments
 
 ## Payment phases and "segregation of duties"
+
 Progressing a payment happens through multiple actions:
+
 1. Create payment
-2. Approve payment (potentially multiple)
+2. Approve payment (potentially multiple steps)
 3. Start payment
 
-The permissions to take these actions can and should be split across different users, according to the principle of "segregation of duties". 
-- This is not technically enforced however. Configuration can be such that one user can do all actions. 
-- In fact, upon initial deploy of this feature, all existing users with the `payment.start` permission (for a program) have been automatically configured as approver for that program (through data migration). This enabled a soft-launch, where initially anyone that could start a payment, can (and has to) approve the payment. 
-- It is expected however, that configuration will be changed to split these responsibilities. 
+The permissions to take these actions can and should be split across different users, according to the principle of "segregation of duties".
 
-## Configuring approvers
-- Approvers are configured separate from the normal permission-system of 121. 
-  - This means that 'approving a payment' is not an action that is protected by a specific 'approve-payment' permission, which is associated with a role that a user can have, like with normal permissions. 
-  - The reason for this is that the system needs to keep track of potentially multiple approvers and their approval status.
-- When seeding a new production instance, the approverMode attribute should be set to 'none'. (Otherwise the admin-user becomes an approver for every payment.)
-- The actual approvers must be set up per program via Swagger/API, using the `api/programs/{programId}/approvers` POST (to create), PATCH (to edit), DELETE (to delete) and GET (to check) endpoints. (In the future this may be possible via portal interface.)
-- For creating a new approver for a given `programId`, the `userId` is needed, for example retrievable via `GET api/users`
-- For editing or deleting an approver, the `approverId` is needed, retrievable via `GET api/programs/{programId}/approvers`
-- The `order` attribute of approvers for a program determines the order in which approvers need to approve.
-  - If an approver approvers too early, this will be blocked.
-  - `order` must be unique per program, but can be any absolute value. The system will transform `order` values 1,5,8 to `rank` 1,2,3 automatically. 
-  - If you have `order` values 1,2,3, but want to switch 2 and 3 around, you can most easily do so by PATCH-ing 2 to 4. 
+## How approval thresholds work
 
-### Notes 
-- When no approvers are configured for a program, creating a payment will be blocked.
-- When an approver is created or updated (order) after a payment is created, this will not affect the created payment. The new/changed approvers will take effect the next payment.
-- When an approver is deleted after a payment is created, this means the payment cannot be approved any more. The users are signalled by the payment-page still showing all original required approvals, but for the deleted approver(s) it will say 'Approver deleted. Create new payment'. Which is what should be done in this case. (Even though non-deleted approvers can technically still approve, collectively they will simply run into the realization that not all approvers can approve any more.)
-  - For past payments, we will be able to see the approvers in the payment event log. As these are directly tied to user accounts.
+Approvals are configured using **approval thresholds**. Each threshold defines:
+
+- A `thresholdAmount` — the minimum payment amount at which this approval step becomes required.
+- One or more `userIds` — the users who can approve this step. Any one of the assigned users can approve; only one approval per step is needed.
+
+When a payment is created, all thresholds whose `thresholdAmount` is **less than or equal to the payment's transfer value** apply. Each applicable threshold becomes one approval step, ordered from lowest to highest threshold amount (rank 1, rank 2, etc.). All steps must be approved in order before the payment can proceed.
+
+### Example
+
+| Threshold amount | Approvers |
+|---|---|
+| 0 | Alice |
+| 100 | Bob or Carol |
+
+- A payment of **€50**: only the threshold `0` applies → 1 approval step (Alice).
+- A payment of **€150**: both thresholds apply → 2 steps (Alice first, then Bob or Carol).
+
+The threshold with `thresholdAmount: 0` covers all payments and is therefore required in every configuration.
+
+## Configuring approval thresholds
+
+Approval thresholds are configured **per program** by an organization admin, using the API:
+
+- `PUT /api/programs/{programId}/approval-thresholds` — replaces the **entire** threshold configuration atomically.
+- `GET /api/programs/{programId}/approval-thresholds` — retrieves the current configuration.
+
+The `PUT` endpoint accepts an array of threshold objects. Each object requires:
+
+- `thresholdAmount` (number, ≥ 0)
+- `userIds` (array of user IDs, at least one)
+
+### Validation rules
+
+- At least one threshold with `thresholdAmount: 0` must be included (to cover all payments below the first non-zero threshold).
+- Threshold amounts must be unique across the configuration.
+- Each threshold must have at least one approver.
+- A user can only appear in **one** threshold — a user cannot be an approver for multiple thresholds in the same program.
+- Approvers must be assigned to the program **without a scope**; scoped users cannot be approvers.
+- All `userIds` must belong to users already assigned to the program.
+
+### Updating the configuration
+
+Because the `PUT` endpoint replaces all thresholds at once, to add, remove, or change a threshold you submit the full new desired configuration. The existing configuration is deleted and replaced in a single transaction.
+
+> **Note:** Changes to thresholds only affect **future** payments. A payment already created retains the approval steps that were configured at the time of its creation.
+
+### When no thresholds are configured
+
+If no approval thresholds are configured for a program, creating a payment will be blocked.
 
 ## Seeding approver-mode & approver default-role
 
-When seeding, there is an `approverMode` attribute with 3 values
-- `none` - to be used on production instances
-- `admin` - this is used for local development and testing
-- `demo` - this can be used for demo's. 
-  - In this case the admin-user will be made approver. 
-  - Additionally, an `approver@example.org` user will be created, which is made approver and which will have the `approver` default role. 
-  - This default role has only the basic permissions to view the portal and particularly the payment page, where the approve-action needs to happen.
-  - **NOTE**: having the `approver` role is something completely separate from 'being configured as an approver'. The latter is the important thing. And users of any role can be configured as an approver in theory. The default role is just there as an option to clients, as it makes to have a default role for this given the segregation of duties objective.
+When seeding, there is an `approverMode` attribute with 3 values:
+
+- `none` — to be used on production instances. No thresholds are created; they must be configured manually via the API after seeding.
+- `admin` — used for local development and testing. Creates a single threshold with `thresholdAmount: 0` assigned to the admin user.
+- `demo` — used for demos. Creates two thresholds:
+  - `thresholdAmount: 0` → admin user + approver user
+  - `thresholdAmount: 100` → finance manager user + CVA manager user
+
+  Additionally, an `approver@example.org` user is created and assigned the `approver` default role. This default role has only the basic permissions to view the portal and particularly the payment page, where the approve action happens.
+
+  **NOTE**: having the `approver` role is something completely separate from being assigned as an approver in a threshold. The latter is what controls who can actually approve payments. Users of any role can be configured as an approver in a threshold. The default role exists as a convenience starting point for clients.
