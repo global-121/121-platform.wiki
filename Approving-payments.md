@@ -1,5 +1,3 @@
-# Approving payments
-
 ## Payment phases and "segregation of duties"
 
 Progressing a payment happens through multiple actions:
