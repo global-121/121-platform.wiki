@@ -127,6 +127,7 @@ This is a diagram that models the third party integrations that are made in the 
   - POST /api/programs
   - POST /api/programs/{programId}/fsp-configurations
   - PUT /api/programs/{programId}/users/{userId}
+  - PUT /api/programs/{programId}/approval-thresholds
 - [121-ESR integration](https://crm.510.global/#Instance/view/68dbd457c1606f090)
   - POST /api/users/login
   - GET /api/programs/{programId}
