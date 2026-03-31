@@ -60,6 +60,22 @@ Because the `PUT` endpoint replaces all thresholds at once, to add, remove, or c
 
 If no approval thresholds are configured for a program, creating a payment will be blocked.
 
+## Email notifications
+
+The platform sends automated emails at key points in the approval flow:
+
+| Trigger | Recipient | Email subject |
+|---|---|---|
+| Payment created | Approvers of the first approval step | "121 portal: Payment approval" |
+| Approval step completed (not the final one) | Approvers of the next approval step | "121 portal: Payment approval" |
+| All approval steps completed | Payment creator | "121 portal: Payment approved" |
+
+The approval request email includes a direct link to the payment page so the approver can review and approve without having to navigate the portal manually.
+
+The approval confirmation email informs the payment creator that all approvals are done and the payment is ready to be initiated. It includes the original payment creation timestamp and a link to the payment page.
+
+> **Note:** Email delivery failures are logged as errors in Azure but do not interrupt the approval flow.
+
 ## Seeding approver-mode & approver default-role
 
 When seeding, there is an `approverMode` attribute with 3 values:
