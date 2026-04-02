@@ -59,6 +59,14 @@ This page contains documentation for a selection of Use Cases of an [[Elementary
 
 [[/images/use-case-process-airtel-transaction-job.drawio.png]]
 
+## Use case: Process MTN Transaction Job
+
+[[/images/MTN_transaction_flow.png]]
+
+## Use case: Process MTN Transfer callback Job
+
+[[/images/MTN_callback_flow.png]]
+
 ## Save Transaction progress and update payment count & registration status
 
 [[/images/use-case-save-transaction-progress-and-update-related-data.drawio.png]]
@@ -66,7 +74,6 @@ This page contains documentation for a selection of Use Cases of an [[Elementary
 ## Use case: Process Excel Reconciliation
 
 [[/images/use-case-process-excel-reconciliation.png]]
-
 
 ## Use case: Send message to PA
 
