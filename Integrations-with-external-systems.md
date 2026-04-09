@@ -151,3 +151,11 @@ This is a diagram that models the third party integrations that are made in the 
   - GET /api/programs/{programId}/transactions
     - ?format=json&fromDate={yesterday}&toDate={today}
   - GET /api/users
+
+## Sri Lanka
+- [Sri Lanka Web App](https://crm.510.global/#Instance/view/69a0851e92d569460)
+  - POST /api/users/login
+  - GET /api/programs/{programId}/users
+  - GET /api/programs/{programId}/registrations
+    - ?limit=40000
+  - PATCH /api/programs/{programId}/registrations/{referenceId}
