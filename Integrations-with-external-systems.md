@@ -21,6 +21,17 @@ This is a diagram that models the third party integrations that are made in the 
   - PATCH /api/programs/{programId}/registrations/{referenceId}
   - PATCH /api/programs/{programId}/registrations/status
     - ?dryRun=false&filter.referenceId=$in:{referenceId}
+- [AccessRC-Connect](https://crm.510.global/#Instance/view/69c40023cf8b7e435)
+  - POST /api/users/login
+  - POST /api/programs/{programId}/registrations
+  - PATCH /api/programs/{programId}/registrations/status
+    - ?filter.referenceId=$in:{referenceIds}&dryRun=false
+  - PATCH /api/programs/{programId}/registrations/{referenceId}
+  - GET /api/programs/{programId}/payments/{paymentId}/events
+  - GET /api/programs/{programId}/payments/{paymentId}/transactions
+  - GET /api/programs/{programId}/metrics/export-list/registrations
+  - POST /api/programs/{programId}/payments/
+    - ?sortBy=registrationProgramId:DESC&filter.status=included&dryRun=false
 - [121 Vodacash Converter](https://crm.510.global/#Instance/view/68de768aa8547288e)
   - None
 - [121 Invoicing Tool](https://crm.510.global/#Instance/view/68de77277c8121661)
