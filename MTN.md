@@ -18,10 +18,10 @@ All MTN env vars are defined in `services/.env`. The only variable that is alway
 | Variable                   | Required when       | Description                                                                                                     |
 | -------------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `MTN_API_URL`              | `MTN_MODE=EXTERNAL` | Base URL for all MTN API calls (e.g., `https://sandbox.momodeveloper.mtn.com`)                                  |
-| `MTN_SUBSCRIPTION_KEY`     | `MTN_MODE=EXTERNAL` | `Ocp-Apim-Subscription-Key` — primary key from the Disbursements product on the MTN portal                      |
-| `MTN_REFERENCE_ID`         | `MTN_MODE=EXTERNAL` | API User UUID (v4), created during provisioning on the MTN portal                                               |
+| `MTN_SUBSCRIPTION_KEY`     | `MTN_MODE=EXTERNAL`when developing locally | `Ocp-Apim-Subscription-Key` — primary key from the Disbursements product on the MTN portal                      |
+| `MTN_REFERENCE_ID`         | `MTN_MODE=EXTERNAL` when developing locally | API User UUID (v4), created during provisioning on the MTN portal                                               |
 | `MTN_TARGET_ENVIRONMENT`   | `MTN_MODE=EXTERNAL` | `sandbox` for sandbox; country-specific for production (e.g., `mtnuganda`, `mtnghana`)                          |
-| `MTN_API_KEY`              | `MTN_MODE=EXTERNAL` | API Key generated for the API User on the MTN portal                                                            |
+| `MTN_API_KEY`              | `MTN_MODE=EXTERNAL` when developing locally | API Key generated for the API User on the MTN portal                                                            |
 | `EXTERNAL_121_SERVICE_URL` | No (optional)       | Public URL of the 121 service. Sets the `X-Callback-Url` header. If unset, polling uses `http://localhost:3000` |
 
 ---
