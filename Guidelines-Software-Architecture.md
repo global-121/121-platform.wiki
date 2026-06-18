@@ -14,7 +14,7 @@ A Financial Service Provider (Fsp) is an external organization or system integra
 1. **Single Responsibility Principle (SRP)**: Each module should have a single responsibility or purpose. This makes your code base more modular and easier to maintain.
 2. **Minimal Coupling**: Modules should be loosely coupled to promote re-usability and easier testing. Avoid tight coupling between modules, as it can lead to dependencies that are difficult to manage.
 3. **Hierarchical Structure**: Organize modules in a hierarchical manner, with higher-level modules depending on lower-level ones. This helps in maintaining a clear structure and promotes encapsulation.
-    1. **Higher-Level Modules**: These modules typically encapsulate broader functionality or business logic. They often depend on lower-level modules to provide specific implementations. Higher-level modules are usually closer to the application's entry point and orchestrate the interaction between different parts of the system. 
+    1. **Higher-Level Modules**: These modules typically encapsulate broader functionality or business logic. They often depend on lower-level modules to provide specific implementations. Higher-level modules are usually closer to the application's entry point and orchestrate the interaction between different parts of the system.
     2. **Lower-Level Modules**: These modules are more focused on specific tasks or functionalities and provide the building blocks for higher-level modules. They tend to have fewer external dependencies and can be reused across different parts of the application. Lower-level modules often implement generic functionalities, such as database access, logging, or utility functions. They are typically more abstract and independent of the application's specific domain logic.
 4. Considerations to determine the hierarchical level of a module:
     1. **Check Dependencies**: Modules with many dependencies are often higher level, as they rely on other modules to provide functionality.
@@ -24,7 +24,6 @@ A Financial Service Provider (Fsp) is an external organization or system integra
 5. **Aim for Feature Modules**: Group related functionality into feature modules. This makes it easier to reason about the code and promotes re-usability.
 6. **Avoid Circular Dependencies**: Circular dependencies can lead to runtime errors and make the codebase difficult to understand. Keep an eye on module dependencies to avoid circular references.
 
-
 ### B. NestJS Module Implementation
 
 1. Every Module has a single and clearly defined responsibility.
@@ -33,13 +32,12 @@ A Financial Service Provider (Fsp) is an external organization or system integra
 4. Functions do not accept or return Entities.
 5. Enums: each enum in own file. 1 file = 1 enum.
 6. Consider adding suffix `OrThrow` to each method where you deliberately throw an error. See [Function Signatures](#c-function-signatures) below too.
-7. Put static function that are used in multiple places in the code in separate 'utils' module. Reference: https://stackoverflow.com/a/40547841
+7. Put static function that are used in multiple places in the code in separate 'utils' module. Reference: <https://stackoverflow.com/a/40547841>
 8. When a service is needed from another module:
     1. Import the full module under 'modules', not just the service under 'providers'
     2. The above also applies for repositories
-    3. This way there is no need to import entities in other modules 
+    3. This way there is no need to import entities in other modules
 9. When there are multiple files of one type (`service.ts`/`entity.ts`/`dto.ts`/etc) in a module folder, put them in a subfolder, respectively called `services`/`entities`/`dtos`/etc. If there are is just one file of a type, this is not necessary, but still allowed.
-
 
 ### C. Function signatures
 
@@ -67,6 +65,7 @@ A Financial Service Provider (Fsp) is an external organization or system integra
     3. Use common sense, sometimes for 2 params an object already makes sense, because that makes naming the parameters explicit for the caller.
 
 ### D. Ordering functions in a class (Clean Code)
+
 1. Functions should be organized in a "step-down" approach, where high-level, more abstract functions appear first, followed by lower-level details. This allows the reader to grasp the overall purpose of the code before diving into its implementation specifics.
 
    - **Top-Level Functions:** Should focus on the "what" (i.e., the high-level functionality or business logic).
@@ -82,11 +81,10 @@ A Financial Service Provider (Fsp) is an external organization or system integra
 
 5. Code should be structured in a way that prevents the reader from having to jump back and forth between distant parts of the file. Functions that belong together logically should be grouped together physically, which also ties into the principle of keeping related functions close.
 
-
 ### E. 121 Service API Request and Response Bodies
 
 1. Use classes as required by NestJS. Suffix class name with "Dto".
-2. In case the DTO contains complex type properties of itself, then these have be defined as separate class, not in-line, because otherwise you cannot annotate them with Swagger decorators. If the class is also used stand-alone, then put it in a separate file and give it the "Dto" suffix. 
+2. In case the DTO contains complex type properties of itself, then these have be defined as separate class, not in-line, because otherwise you cannot annotate them with Swagger decorators. If the class is also used stand-alone, then put it in a separate file and give it the "Dto" suffix.
 3. Use /dtos folder.
 4. Every DTO and Partial DTO goes into its own file. Name the file according to the name of the DTO.
 5. If there are many DTOs, consider dividing them logically into sub-folders.
@@ -97,8 +95,8 @@ A Financial Service Provider (Fsp) is an external organization or system integra
 8. All attributes of a DTO are defined as "readonly" => see AI for pros and cons.
 9. Both for request DTOs and response DTOs: use appropriate decorators.
 
-
 ### F. Request and Response Bodies when using 3rd party APIs (e.g. Intersolve API)
+
 1. Use interfaces.
 2. Name the interfaces like we name DTOs for our 121 Service API. Including the Dto suffix.
 3. Use the following naming convention for external API DTOs using this format: `{Fsp-name}Api{Operation}{Request|Response}{Body|Headers}` and filename `{fsp-name}-api-{operation}-{request|response}-{body|headers}.dto.ts`. Some examples: `AirtelApiDisbursementRequestHeaders` and `airtel-api-disbursement-request-headers.dto.ts`, or`AirtelApiAuthenticationResponseBody` and `airtel-api-authentication-response-body.dto.ts`. Use the same format for DTO partials.
@@ -108,7 +106,7 @@ A Financial Service Provider (Fsp) is an external organization or system integra
 ### G. Use URL and Header objects for constructing and manipulating URLs and Headers
 
 1. Does not apply when framework-specific tooling exists, like [Angular HTTPClient](https://angular.dev/guide/http).
-2. When constructing URLs, URL parameters or Headers for use with [fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) use the available interfaces/objects for them: [URL](https://developer.mozilla.org/en-US/docs/Web/API/URL) and [Headers ](https://developer.mozilla.org/en-US/docs/Web/API/Headers).
+2. When constructing URLs, URL parameters or Headers for use with [fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) use the available interfaces/objects for them: [URL](https://developer.mozilla.org/en-US/docs/Web/API/URL) and [Headers](https://developer.mozilla.org/en-US/docs/Web/API/Headers).
 3. When calling fetch: pass the URL object instance.
 4. When calling fetch: set the Headers object instance as the value for the `headers` property of the option object.
 
@@ -122,14 +120,13 @@ A Financial Service Provider (Fsp) is an external organization or system integra
     1. Document all specifically relevant status codes per endpoint
 4. A 404 Not Found response is used on a GET call to a resource endpoint (e.g. /api/activities/3) that does not exist.
 5. A 200 OK response with an empty array as body is used on a GET call to a collections endpoint with no resources under it (e.g. /api/activities when there are no activities available).
-4. Naming:
+6. Naming:
     1. Don't use verbs, only nouns; there can be exceptions, for example for tasks that go beyond simple manipulation of a resource, like retrying or approving a payment. In that case use /retry or /approve at the end.
     2. Use plural/singular per best practice
     3. Use IDs in names as per this table
     4. Limit to 2 levels in naming ("/noun/id/noun/id") > figure out how this works in practice
-5. Limit response to 2 levels deep (so relation of a relation is still OK)
-6. Use same endpoint with query-parameter for response format options (e.g. export vs json for PA-table)
-
+7. Limit response to 2 levels deep (so relation of a relation is still OK)
+8. Use same endpoint with query-parameter for response format options (e.g. export vs json for PA-table)
 
 ### I. Naming
 
@@ -139,10 +136,9 @@ A Financial Service Provider (Fsp) is an external organization or system integra
 4. Base folder names of a Module are plural. For example: src/programs/
 5. Do not include Enum suffix for Enums, so e.g. DefaultUserRole, not DefaultUserRoleEnum.
 
-
 ### J. Data Model and Entities
 
-1. Use 3NF: 3rd Normal Form. Reference: https://en.wikipedia.org/wiki/Third_normal_form
+1. Use 3NF: 3rd Normal Form. Reference: <https://en.wikipedia.org/wiki/Third_normal_form>
 2. An Entity is defined in and "belongs to" a NestJS Module.
 3. Only this NestJS Module and NestJS Modules that depend on this NestJS Module use (import) the Entity class. In other words: Entity dependency follows (/is same as) NestJS Module dependency.
 4. All data access is done via (Custom) Repositories, which also is defined in and belongs to this NestJS Module.
@@ -163,6 +159,76 @@ You can use [exceptions](https://developer.mozilla.org/en-US/docs/Web/JavaScript
 The first argument you pass to `HTTPException` should be a string describing the error. Currently in the codebase we also sometimes pass in an array of error strings and even objects. You should only do that if you have a very good reason _not_ to just pass a single string.
 
 ### L. Testing
+
+#### Unit testing
+
+We test on WHAT a method is doing, not HOW it works. We test the different logic branches and their expected results, rather than asserting that all expected functions within a method have been called. This keeps WHAT a method does intact, while keeping flexibility in HOW it does it. This flexibility makes it easier to refactor a method's implementation without having to rewrite its tests.
+
+Example: a method that calculates the price of an order, applying a discount above a threshold.
+
+```typescript
+function calculateOrderPrice(amount: number): number {
+  const discount = getDiscount(amount);
+  return amount - discount;
+}
+
+function getDiscount(amount: number): number {
+  return amount > 100 ? amount * 0.1 : 0;
+}
+```
+
+❌ Testing HOW: this test breaks as soon as `calculateOrderPrice` is refactored to compute the discount differently.
+
+```typescript
+it('should call getDiscount', () => {
+  // Arrange
+  const getDiscountSpy = jest.spyOn(orderUtils, 'getDiscount');
+
+  // Act
+  calculateOrderPrice(150);
+
+  // Assert
+  expect(getDiscountSpy).toHaveBeenCalledWith(150);
+});
+```
+
+✅ Testing WHAT: these tests cover the logic branches (above/below the discount threshold) and only care about the result.
+
+```typescript
+it('should apply a discount when amount is above the threshold', () => {
+  // Act
+  const price = calculateOrderPrice(150);
+
+  // Assert
+  expect(price).toBe(135);
+});
+```
+
+`toHaveBeenCalled`/`toHaveBeenCalledWith` is valid when the call itself _is_ the WHAT, i.e. when a method's purpose is to trigger a side effect on a dependency:
+
+```typescript
+function handleFailedPayment(registration: Registration): void {
+  const message = buildFailedPaymentMessage(registration);
+  notificationService.send(registration.phoneNumber, message);
+}
+```
+
+```typescript
+it('should notify the registration when a payment fails', () => {
+  // Arrange
+  const sendSpy = jest.spyOn(notificationService, 'send');
+  const registration = { phoneNumber: '+31600000000' } as Registration;
+
+  // Act
+  handleFailedPayment(registration);
+
+  // Assert
+  expect(sendSpy).toHaveBeenCalledWith(
+    '+31600000000',
+    expect.stringContaining('payment failed'),
+  );
+});
+```
 
 #### Arrange, Act, Assert blocks
 
@@ -187,6 +253,7 @@ it('should add', () => {
 When there's no arrange work: skip that comment.
 
 It can also make sense to combine the Act and Assert:
+
 ```typescript
 it('should not throw when dividing by 0', () => {
   // Arrange
@@ -199,7 +266,6 @@ it('should not throw when dividing by 0', () => {
   }).not.toThrow();
 });
 ```
-
 
 #### Snapshot Testing
 
