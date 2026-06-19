@@ -164,7 +164,8 @@ The first argument you pass to `HTTPException` should be a string describing the
 
 We test on WHAT a method is doing, not HOW it works. We test the different logic branches and their expected results, rather than asserting that all expected functions within a method have been called. This keeps WHAT a method does intact, while keeping flexibility in HOW it does it. This flexibility makes it easier to refactor a method's implementation without having to rewrite its tests.
 
-Example: a method that calculates the price of an order, applying a discount above a threshold.
+##### Example
+A method that calculates the price of an order, applying a discount above a threshold.
 
 ```typescript
 function calculateOrderPrice(amount: number): number {
@@ -177,7 +178,8 @@ function getDiscount(amount: number): number {
 }
 ```
 
-❌ Testing HOW: this test breaks as soon as `calculateOrderPrice` is refactored to compute the discount differently.
+##### ❌ Testing HOW
+This test breaks as soon as `calculateOrderPrice` is refactored to compute the discount differently.
 
 ```typescript
 it('should call getDiscount', () => {
@@ -192,7 +194,8 @@ it('should call getDiscount', () => {
 });
 ```
 
-✅ Testing WHAT: these tests cover the logic branches (above/below the discount threshold) and only care about the result.
+##### ✅ Testing WHAT
+This test covers the logic branch "price above the discount threshold" and only cares about the result.
 
 ```typescript
 it('should apply a discount when amount is above the threshold', () => {
@@ -204,6 +207,7 @@ it('should apply a discount when amount is above the threshold', () => {
 });
 ```
 
+##### ⚠️ Exception
 `toHaveBeenCalled`/`toHaveBeenCalledWith` is valid when the call itself _is_ the WHAT, i.e. when a method's purpose is to trigger a side effect on a dependency:
 
 ```typescript
@@ -229,6 +233,8 @@ it('should notify the registration when a payment fails', () => {
   );
 });
 ```
+##### Note
+We only test public methods. Public methods are the class's actual contract with the rest of the codebase, while private methods are implementation details that can be refactored freely as long as the public behavior stays the same. If the logic of a private method is considered critical and should be tested, consider moving it to a public helper function, or splitting it out into its own class/service.
 
 #### Arrange, Act, Assert blocks
 
