@@ -273,6 +273,32 @@ it('should not throw when dividing by 0', () => {
 });
 ```
 
+#### Test description naming
+
+1. Do not use function or method names in `describe` or `it` strings. There is no automated check to update test descriptions when functions are renamed, so they silently go stale.
+2. Describe the **behavior or scenario**, not which function is called.
+
+##### ❌ Coupling to function names
+
+```ts
+describe('getEnabledFsps', () => {
+  it('getEnabledFsps returns all FSPs when none are disabled', async () => {
+    const result = await service.getEnabledFsps();
+    expect(result).toHaveLength(Object.values(FSP_SETTINGS).length);
+  });
+});
+```
+##### ✅ Describing behavior
+
+```ts
+describe('Listing enabled FSPs', () => {
+  it('should return all FSPs when none are disabled', async () => {
+    const result = await service.getEnabledFsps();
+    expect(result).toHaveLength(Object.values(FSP_SETTINGS).length);
+  });
+});
+```
+
 #### Snapshot Testing
 
 1. Use snapshots only when explicit assertions are impractical (e.g. long error messages), default to not using them.
