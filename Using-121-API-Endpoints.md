@@ -36,7 +36,8 @@
 <details>
   <summary><strong>fsps</strong></summary>
   
-  - `GET /api/fsps` - Retrieve all FSPs.
+  - `GET /api/fsps` - Get all enabled Financial Service Providers.
+  - `GET /api/fsps/{fspName}` - Get Financial Service Provider (Fsp) by name.
 
 </details>
 
