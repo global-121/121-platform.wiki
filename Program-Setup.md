@@ -73,28 +73,7 @@ Yes, currently, each client has a dedicated instance. However, the plan is to mi
 9. **Test the Setup:**
    - Ensure everything is working as expected.
 
-### 2.2 Duplicating an Existing Program
-
-Use this when you want to create a new program starting from an existing program.
-
-1. Go to Programs overview
-2. Select "duplicate program" from the top-right menu of the program you wish to duplicate.
-3. Follow the program creation flow as you would creating a new program. Update the values if needed.
-4. After the duplicated program is created, link a registration form to complete the setup.
-
-What is duplicated:
-
-- FSP configurations
-- approval thresholds
-- program team assignments
-
-What is not duplicated:
-
-- Registration attributes — the new program is created with only the default `fullName` attribute.
-- The registration form (Kobo link).
-- Registrations and their payment/transaction history.
-
-### 2.3 Troubleshooting
+### 2.2 Troubleshooting
 
 - **Program Creation Fails:**
   - Ensure no dropdown options are set to NaN (especially when using `xlsTo121`).
