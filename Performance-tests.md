@@ -82,7 +82,7 @@ You should use a **_production_** build to test the performance. The backend doe
 When testing, throttle the internet connection to 'Fast 3G'. This way we can simulate a slow(er) connection.
 
 **IMPORTANT**: Watch out with testing bulk messages, we don't want to spend our Twilio funds.
-And we want to test _our own code_ and not someone else's code, so make sure to set the `MOCK_TWILIO` and `MOCK_INTERSOLVE` ENV-variables. 
+And we want to test _our own code_ and not someone else's code, so make sure to set the `TWILIO_MODE` (to `MOCK`) and `MOCK_INTERSOLVE` ENV-variables. 
 
 When performing the tests, the core features should at least be tested:
 - Registering a PA
