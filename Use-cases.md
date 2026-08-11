@@ -2,6 +2,7 @@ This page contains documentation for a selection of Use Cases of an [[Elementary
 
 ## Test
 
+```uml
 @startuml
 title scenario Process Al Fouad Transaction Job
 
@@ -88,6 +89,7 @@ endswitch
 :System updates Redis in-progress set;
 stop
 @enduml
+```
 
 ## Use case: Log in via multi-tenant SSO
 
