@@ -34,9 +34,13 @@ This Wiki gives more background information on a range of topics that cannot be 
 - Integration with Financial Service Providers (FSPs):
   - [[FSP Intersolve Visa]]
   - [[Commercial Bank of Ethiopia]]
+  - [[Cooperative Bank of Oromia]]
   - [[Excel Payment Instructions FSP]]
   - [[Nedbank]]
   - [[Onafriq]]
+  - [[Airtel]]
+  - [[MTN]]
+  - [[Al Fouad]]
 - [[Approving payments]]
 
 ## Maintaining this documentation
