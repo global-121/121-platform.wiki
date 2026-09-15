@@ -13,14 +13,6 @@ ONAFRIQ_API_URL
 ```
 **IMPORTANT**: It should end with a trailing slash! The value is the base URL of Onafriq's API. The sandbox URL is `https://async-v2.dev.apimfsafrica.com/`. In production and staging, a different URL is used.
 
-### Currency code
-
-```plaintext
-ONAFRIQ_CURRENCY_CODE
-```
-
-The value is the currency code, e.g. 'CDF' for Congolese Franc. Currently 121 is set up only for currency CDF.
-
 ### Country code
 
 ```plaintext
@@ -43,6 +35,7 @@ When adding Onafriq as an FSP to a program, the following configuration properti
 - `corporateCodeOnafriq` - This differs per used wallets. Multiple programs can use the same wallet.
 - `passwordOnafriq` - This is currently the same across all wallets, but this may change in the future.
 - `uniqueKeyOnafriq` - This is currently the same across all wallets, but this may change in the future.
+- `currencyCodeOnafriq` - The currency code, e.g. 'CDF' for Congolese Franc or USD USA dollars. This is set per program.
 
 ## Subscribe to webhook
 
