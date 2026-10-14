@@ -93,9 +93,12 @@
   <summary><strong>roles</strong></summary>
   
   - `GET /api/roles` - Retrieve all user roles.
-  - `POST /api/roles` - Create a new user role.
-  - `PUT /api/roles/{userRoleId}` - Update an existing user role.
-  - `DELETE /api/roles/{userRoleId}` - Delete a user role.
+  - `POST /api/roles` - Create a custom user role. Default role names are reserved and return `400 Bad Request`.
+  - `PUT /api/roles/{userRoleId}` - Update a custom user role. Default roles cannot be updated and return `400 Bad Request`.
+  - `DELETE /api/roles/{userRoleId}` - Delete a custom user role. Default roles cannot be deleted and return `400 Bad Request`.
+
+Default roles are synchronized to their standard labels and permissions on startup. Create a separate custom role when a different permission set is needed.
+During upgrade, existing permission differences on default roles are migrated to custom roles so affected users keep their effective permissions.
 
 </details>
 

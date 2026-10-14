@@ -86,6 +86,6 @@ When seeding, there is an `approverMode` attribute with 3 values:
   - `thresholdAmount: 0` → admin user + approver user
   - `thresholdAmount: 100` → finance manager user + CVA manager user
 
-  Additionally, an `approver@example.org` user is created and assigned the `approver` default role. This default role has only the basic permissions to view the portal and particularly the payment page, where the approve action happens.
+  Additionally, an `approver@example.org` user is created and assigned the `approver` default role. This read-only default role has only the basic permissions to view the portal and particularly the payment page, where the approve action happens. Create and assign a separate custom role if the approver needs a different permission set.
 
   **NOTE**: having the `approver` role is something completely separate from being assigned as an approver in a threshold. The latter is what controls who can actually approve payments. Users of any role can be configured as an approver in a threshold. The default role exists as a convenience starting point for clients.

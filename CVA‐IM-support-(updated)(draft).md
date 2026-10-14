@@ -101,9 +101,9 @@ The 121 product can benefit from support from the CVA-IM team in several key are
 #### Roles Management
 
 - `GET/api/roles` Retrieve all user roles.
-- `POST/api/roles` Create a new user role.
-- `PUT/api/roles/{userRoleId}` Update an existing user role.
-- `DELETE/api/roles/{userRoleId}` Delete a user role.
+- `POST/api/roles` Create a custom user role; default role names are reserved.
+- `PUT/api/roles/{userRoleId}` Update a custom user role; default roles cannot be updated.
+- `DELETE/api/roles/{userRoleId}` Delete a custom user role; default roles cannot be deleted.
 
 #### Users
 
@@ -183,7 +183,7 @@ The 121 product can benefit from support from the CVA-IM team in several key are
 ## Roles Management
 
 - **User Roles Configuration:**
-  - Add, edit, or remove user roles using the respective API endpoints under Roles Management.
+  - Add, edit, or remove custom user roles using the respective API endpoints under Roles Management. Default roles are read-only and are synchronized to their standard permissions on startup.
   - Ensure users have the correct roles assigned for their tasks.
 
 ## Notifications and Communication

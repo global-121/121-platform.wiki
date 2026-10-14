@@ -103,9 +103,9 @@ Tips:
 
 #### roles
 - `GET /api/roles` - Get all user roles
-- `POST /api/roles` - Create new user role
-- `PUT /api/roles/{userRoleId}` - Update existing user role
-- `DELETE /api/roles/{userRoleId}` - Delete existing user role
+- `POST /api/roles` - Create a custom user role; default role names are reserved
+- `PUT /api/roles/{userRoleId}` - Update a custom user role; default roles cannot be updated
+- `DELETE /api/roles/{userRoleId}` - Delete a custom user role; default roles cannot be deleted
 
 #### users
 - `GET /api/programs/{programId}/users/search` - Search for user based on username
@@ -284,6 +284,7 @@ Tips:
     - You go to the program and click on "Team" in the top right
     - You search for the user you want to update and click on the three dots on the right, then "Edit"
     - The role can be changed, then click on "Save"
+  - Default roles are read-only and are synchronized to their standard permissions on startup. Create a separate custom role for a different permission set.
   - Also see documentation on [Roles and Permissions](https://github.com/global-121/121-platform/wiki/Roles-and-permissions)
 - How do I remove a user?
   - A user can be removed from a program (by the program team) by going to Team, three dots and click "Remove from Team"

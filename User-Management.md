@@ -13,6 +13,7 @@
     - You go to the program and click on "Team" in the top left
     - You search for the user you want to update and click on the three dots on the right, then "Edit"
     - The role can be changed, then click on "Save"
+  - Default roles are read-only and are synchronized to their standard permissions on startup. To use a different set of permissions, create a separate custom role and assign that role to the user.
   - Also see documentation on [Roles and Permissions](https://github.com/global-121/121-platform/wiki/Roles-and-permissions)
 - How do I remove a user?
   - A user can be removed from a program (by the program team) by going to Team, three dots and click "Remove from Team"
