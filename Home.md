@@ -4,7 +4,7 @@ This Wiki gives more background information on a range of topics that cannot be 
 - [[Software Architecture]]
 
 ## Testing
-- [[Which tests to automate as Unit and Integration Tests]]
+- [Which tests to automate as Unit and Integration Tests](https://github.com/global-121/121-platform/blob/main/docs/guidelines/which-tests-to-automate.md) (in the main repository)
 - [[Unit tests]]
 - [[End-to-end tests]]
 - [[Integration tests]]
@@ -47,6 +47,7 @@ This Wiki gives more background information on a range of topics that cannot be 
 - [[How to update diagrams in this wiki]]
 
 ## Development guides
+- [Development guidelines](https://github.com/global-121/121-platform/blob/main/docs/guidelines/) (in the main repository)
 - [[Git rebase]]
 - [[TODO comments in code]]
 

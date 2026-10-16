@@ -4,10 +4,12 @@ The intended audience is at the moment mostly the 121 Development Team itself, t
 
 Understanding of UML diagrams and terminology is assumed.
 
-## Guidelines Software Architecture
+## Development guidelines
 
-1. [[Guidelines Software Architecture]] Guidelines we follow while working on the 121 service.
-2. [[Portal Development Guidelines]] Guidelines we follow while working on the 121 portal.
+The development guidelines live in the main repository (under `docs/guidelines/`), so they are versioned and reviewed alongside the code:
+
+1. [Software Architecture guidelines](https://github.com/global-121/121-platform/blob/main/docs/guidelines/software-architecture.md) Guidelines we follow while working on the 121 service.
+2. [Portal Development guidelines](https://github.com/global-121/121-platform/blob/main/docs/guidelines/portal-development.md) Guidelines we follow while working on the 121 portal.
 
 ## Requirements
 
