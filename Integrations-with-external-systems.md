@@ -71,6 +71,17 @@ This is a diagram that models the third party integrations that are made in the 
   - GET /api/programs/{programId}/payments/{paymentId}/transactions
   - GET /api/programs/{programId}/registrations
     - ?limit=40000
+- [ODK-to-121](https://github.com/rodekruis/ODK-to-121)
+  - POST /api/users/login
+  - GET /api/programs/{programId}
+  - GET /api/programs/{programId}/attributes
+    - ?includeProgramRegistrationAttributes=true
+  - POST /api/programs/{programId}/registration-attributes
+  - PATCH /api/programs/{programId}/registration-attributes/{programRegistrationAttributeName}
+  - GET /api/programs/{programId}/fsp-configurations
+  - GET /api/programs/{programId}/registrations
+    - ?limit=1000&page={page}&select=referenceId
+  - POST /api/programs/{programId}/registrations
 - [PAM - 121 Extension Template](https://crm.510.global/#Instance/view/66cd7dee0498d619c)
   - Not set up yet
 
