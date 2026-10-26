@@ -118,6 +118,7 @@ This is a diagram that models the third party integrations that are made in the 
   - GET /api/programs/{programId}/registrations/{registrationId}/activities
   - PATCH /api/programs/{programId}/registrations/status
     - ?filter.referenceId=$in:{referenceIds}&dryRun=false
+  - POST /api/programs/{programId}/registrations/{referenceId}/fsps/intersolve-visa/wallet/cards/{tokenCode}/close
 - [121 Mass download paper vouchers](https://crm.510.global/#Instance/view/68de77f9c32e74e74)
   - POST /api/users/login
   - GET /api/programs/{programId}/fsps/intersolve-voucher/voucher/image-paper
