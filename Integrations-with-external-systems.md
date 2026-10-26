@@ -113,7 +113,8 @@ This is a diagram that models the third party integrations that are made in the 
     - ?fromDate={fromDate}
   - GET /api/programs/{programId}/registrations/{id}
   - POST /api/programs/{programId}/registrations/message
-    - ?filter.referenceId=$in:{referenceIds}  - PATCH /api/programs/{programId}/registrations/{referenceId}
+    - ?filter.referenceId=$in:{referenceIds}
+  - PATCH /api/programs/{programId}/registrations/{referenceId}
   - GET /api/programs/{programId}/registrations/{registrationId}/activities
   - PATCH /api/programs/{programId}/registrations/status
     - ?filter.referenceId=$in:{referenceIds}&dryRun=false
