@@ -77,7 +77,7 @@ This guide provides a comprehensive overview of the steps required to set up a p
 
 #### Non-functional Configurations:
 - **Location, Title, NGO, Start/End Date, Currency:** Set these fields for informational purposes only.
-- **Fullname Naming Convention:** Define how names should be displayed in exports.
+- **Fullname Naming Convention:** Define which attributes (in which order) make up the registration name, as shown in Portal tables and exports. Empty by default.
 - **About Program:** Provide a detailed description of the program.
 
 ### c. API Calls for Program Creation and Adjustment

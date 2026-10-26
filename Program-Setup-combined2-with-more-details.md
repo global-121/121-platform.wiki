@@ -90,7 +90,7 @@ This guide covers the configuration options for an Instance and the options avai
 3. **NGO:** The name of the NGO running the Program, shown in the Dashboard without affecting functionality.
 4. **Start/End Date:** The start and end dates of the program, displayed in the Dashboard without affecting functionality.
 5. **Currency:** The currency in which registrations are paid, displayed in the Dashboard without affecting functionality (Use ISO 4217, as per [this list](https://en.wikipedia.org/wiki/ISO_4217#List_of_ISO_4217_currency_codes))
-6. **Fullname Naming Convention:** Defines how names should be displayed in exports.
+6. **Fullname Naming Convention:** Defines which attributes (in which order) make up the registration name, as shown in Portal tables and exports. Empty by default.
 7. **About Program:** A detailed description of the program.
 8. **Number of Targeted registrations:** Shown per program in the program overview page of the portal.
 9. **Description:** A general description of the program, shown in the program overview in the portal.

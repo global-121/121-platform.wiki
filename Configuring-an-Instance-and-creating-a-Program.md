@@ -19,7 +19,7 @@ Currently only supports the configuration of the following properties:
 
 ### Minimal configuration
 1. A program can be created by just providing `titlePortal` and `currency`.
-2. Using this configuration, a program will be created with one `programRegistrationAttribute` named "fullName" configured as `fullnameNamingConvention`.
+2. Using this configuration, a program will be created with an empty `fullnameNamingConvention`. Until it is set, the registration name is empty in exports and the Portal shows a "Set up needed" chip in tables and the registration profile.
 3. From there, you can edit the program with further configurations.
 
 ### Main configurations
@@ -50,7 +50,7 @@ Currently only supports the configuration of the following properties:
 4. Start date: start date of the program. Is only shown in the Dashboard and has no effect on any functionality.
 5. End date: end date of the program. Is only shown in the Dashboard and has no effect on any functionality.
 6. Currency: the currency in which the People Affected are paid out. Is only shown in the Dashboard and has no effect on any functionality.
-7. Fullname Naming Convention: the names of the fields that make up the 'name' column in exports.
+7. Fullname Naming Convention (`fullnameNamingConvention`): the ordered list of attributes that make up the registration name, shown in Portal tables, the registration profile and in the 'name' column in exports. Can be empty (`null` on `PATCH` is stored as `[]`). Existing programs keep their current convention.
 8. About program: description with details about the program.
 9. Number of targeted registrations: is shown per program in the program-overview page of the portal.
 10. Description: general description about program. Shown in programs overview in portal.
