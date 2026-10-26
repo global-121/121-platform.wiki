@@ -106,6 +106,7 @@ This is a diagram that models the third party integrations that are made in the 
   - GET /api/programs/{programId}/metrics/export-list/{exportType}
     - exportType = unused-vouchers
     - exportType = registrations
+    - exportType = intersolve-visa-card-details
   - GET /api/programs/{programId}/registrations
     - ?limit=40000
     - _Still need to be rewritten so that we get the right information in an easier and faster way (not both via export-list and registrations)_
