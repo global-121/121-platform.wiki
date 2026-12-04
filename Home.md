@@ -18,6 +18,7 @@ This Wiki gives more background information on a range of topics that cannot be 
 - [[Organization admin access]]
 - [[Registration scope]]
 - [[Single Sign-On]]
+- [[One time password login]]
 
 ## Setting up the 121 Platform
 - [[Configuring an Instance and creating a Program]]
