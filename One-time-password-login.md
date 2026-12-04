@@ -20,27 +20,6 @@ Users can switch between logging in with a code and with their password on the l
 - All users that log in with a username (email address) and password.
 - Users that log in via [[Single Sign-On]] (Microsoft Entra ID) do **not** receive a code. They should keep using SSO.
 
-### Troubleshooting
-
-- **"I didn't receive an email"**
-  - Check the spam folder.
-  - Check that the email address is exactly the username of the user in the 121 Platform. For security reasons, the portal does not show whether a user exists, so a typo will not result in an error message.
-  - Check that the user is not an SSO user (see above).
-  - A new code can only be requested 60 seconds after the previous one.
-- **"My code doesn't work"**
-  - The code may have expired (after 10 minutes), already been used, or been replaced by a newer code. Request a new code.
-- **"I'm locked out"**
-  - Wait 15 minutes and request a new code, or log in with a password instead.
-
-## Implementation
-
-### API endpoints
-
-- `POST /api/users/one-time-password` - Request a code for a user. Always returns `202 Accepted`, whether the user exists or not.
-- `POST /api/users/login/one-time-password` - Log in with a username and code. Returns `401 Unauthorized` for an unknown user, or for an invalid, expired or locked code.
-
-Codes are stored hashed in the `user_one_time_password` table, with at most one active code per user.
-
 ---
 
 For more information of the software architecture, see:
